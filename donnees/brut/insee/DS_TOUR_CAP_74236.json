@@ -1,0 +1,993 @@
+{
+  "observations" : [ {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "1",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "1",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "2",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 16.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "2",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "3",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 146.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "3",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 6.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "4",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 83.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "4",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 2.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "5",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 19.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "5",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "NC",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 117.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "NC",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 9.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 381.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I551",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 19.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "BEDPLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 735.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 259.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 7.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "BEDPLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552A",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 402.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552A",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 146.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552A",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 2.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "BEDPLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552B",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 234.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552B",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 75.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552B",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 3.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "BEDPLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552C",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 99.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552C",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 38.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I552C",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 2.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "1",
+      "L_STAY" : "LONG"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "2",
+      "L_STAY" : "LONG"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "3",
+      "L_STAY" : "LONG"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "4",
+      "L_STAY" : "LONG"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "5",
+      "L_STAY" : "LONG"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "NC",
+      "L_STAY" : "LONG"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "LONG"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "1",
+      "L_STAY" : "SHORT"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "2",
+      "L_STAY" : "SHORT"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "3",
+      "L_STAY" : "SHORT"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "4",
+      "L_STAY" : "SHORT"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "5",
+      "L_STAY" : "SHORT"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "NC",
+      "L_STAY" : "SHORT"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 151.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "SHORT"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 151.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "1",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "1",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "2",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "2",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "3",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "3",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "4",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "4",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "5",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "5",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "NC",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 151.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "NC",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "PLACE",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 151.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74236",
+      "TOUR_MEASURE" : "UNIT_LOC",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2026",
+      "ACTIVITY" : "I553",
+      "UNIT_LOC_RANKING" : "_T",
+      "L_STAY" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1.0
+      }
+    }
+  } ],
+  "identifier" : "DS_TOUR_CAP",
+  "paging" : {
+    "first" : "https://api.insee.fr/melodi/data/DS_TOUR_CAP?GEO=COM-74236&page=1"
+  },
+  "publisher" : {
+    "id" : "INSEE",
+    "label" : [ {
+      "content" : "Institut national de la statistique et des etudes economiques (INSEE)",
+      "lang" : "fr"
+    }, {
+      "content" : "National Institute of Statistics and Economic Studies",
+      "lang" : "en"
+    } ]
+  },
+  "title" : {
+    "en" : "Tourism capacities",
+    "fr" : "Capacités d'hébergements touristiques"
+  }
+}

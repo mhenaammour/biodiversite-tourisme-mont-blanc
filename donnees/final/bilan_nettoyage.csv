@@ -1,0 +1,37 @@
+jeu,etape,lignes_avant,lignes_apres,lignes_perdues,commentaire
+especes,0. lignes extraites des pages,22160,22160,0,
+especes,1. suppression des doublons exacts,22160,22097,63,taxon affiché deux fois sur la même page
+especes,2. jeu final (aucune ligne supprimée pour valeur manquante),22097,22097,0,7808 noms français manquants gardés en NaN
+insee,0. lignes renvoyées par l'API,1040,1040,0,
+insee,"1. 10 indicateurs, une ligne par commune",1040,8,1032,
+communes,jointure avec atlas (compteurs),8,8,0,
+communes,jointure avec atlas (recalcul),8,8,0,
+communes,jointure avec observatoire mammifères,8,8,0,
+communes,jointure avec INSEE,8,8,0,
+especes,0. lignes extraites des pages,22160,22160,0,
+especes,1. suppression des doublons exacts,22160,22097,63,taxon affiché deux fois sur la même page
+especes,2. jeu final (aucune ligne supprimée pour valeur manquante),22097,22097,0,7808 noms français manquants gardés en NaN
+insee,0. lignes renvoyées par l'API,1040,1040,0,
+insee,"1. 10 indicateurs, une ligne par commune",1040,8,1032,
+communes,jointure avec atlas (compteurs),8,8,0,
+communes,jointure avec atlas (recalcul),8,8,0,
+communes,jointure avec observatoire mammifères,8,8,0,
+communes,jointure avec INSEE,8,8,0,
+especes,0. lignes extraites des pages,22160,22160,0,
+especes,1. suppression des doublons exacts,22160,22097,63,taxon affiché deux fois sur la même page
+especes,2. jeu final (aucune ligne supprimée pour valeur manquante),22097,22097,0,7808 noms français manquants gardés en NaN
+insee,0. lignes renvoyées par l'API,1040,1040,0,
+insee,"1. 10 indicateurs, une ligne par commune",1040,8,1032,
+communes,jointure avec atlas (compteurs),8,8,0,
+communes,jointure avec atlas (recalcul),8,8,0,
+communes,jointure avec observatoire mammifères,8,8,0,
+communes,jointure avec INSEE,8,8,0,
+especes,0. lignes extraites des pages,22160,22160,0,
+especes,1. suppression des doublons exacts,22160,22097,63,taxon affiché deux fois sur la même page
+especes,2. jeu final (aucune ligne supprimée pour valeur manquante),22097,22097,0,7808 noms français manquants gardés en NaN
+insee,0. lignes renvoyées par l'API,1040,1040,0,
+insee,"1. 10 indicateurs, une ligne par commune",1040,8,1032,
+communes,jointure avec atlas (compteurs),8,8,0,
+communes,jointure avec atlas (recalcul),8,8,0,
+communes,jointure avec observatoire mammifères,8,8,0,
+communes,jointure avec INSEE,8,8,0,

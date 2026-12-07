@@ -1,0 +1,9 @@
+code_insee,commune,taxons_affiches_atlas,nb_observateurs,nb_taxons,nb_especes,nb_observations,nb_especes_mammiferes,nb_especes_oiseaux,obs_mammiferes_onm,taxons_mammiferes_onm,population,superficie_km2,logements,residences_secondaires,nb_hotels,chambres_hotels,nb_campings,emplacements_campings,nb_autres_hebergements,lits_autres_hebergements,densite_hab_km2,part_residences_secondaires_pct,lits_touristiques,taux_fonction_touristique
+74056,Chamonix-Mont-Blanc,4502,1121,4497,4157,109315,45,155,694,55,8705,116.53,14676,10159,50,2197,11,907,14,2653,74.7,69.2,60563,696.0
+74143,Les Houches,2792,389,2782,2552,30250,33,126,817,32,3515,43.07,4725,2906,8,352,1,20,4,735,81.6,61.5,16029,456.0
+74266,Servoz,1517,187,1513,1452,11165,21,108,438,47,1169,13.47,820,252,1,6,0,0,0,0,86.8,30.7,1272,109.0
+74290,Vallorcine,2310,445,2304,2136,39531,34,123,229,45,453,44.57,593,354,1,21,1,75,2,435,10.2,59.7,2472,546.0
+74208,Passy,3459,614,3447,3157,90144,57,209,731,64,10856,80.03,6176,737,3,54,4,507,2,540,135.6,11.9,5854,54.0
+74236,Saint-Gervais-les-Bains,2093,395,2088,1964,18132,26,120,340,52,5755,63.63,9228,6253,19,381,1,151,7,735,90.4,67.8,33215,577.0
+74085,Les Contamines-Montjoie,2820,439,2812,2609,32297,35,123,216,23,1109,43.55,3546,2913,5,98,1,223,6,970,25.5,82.1,16400,1479.0
+74256,Sallanches,2306,338,2293,2096,38367,48,174,193,43,17319,65.87,10727,1272,5,211,1,62,0,0,262.9,11.9,6968,40.0

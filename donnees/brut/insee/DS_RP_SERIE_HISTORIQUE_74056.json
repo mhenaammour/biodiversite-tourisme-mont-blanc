@@ -1,0 +1,1262 @@
+{
+  "observations" : [ {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1968",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 2395.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1968",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_SEC_DW_OCC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1658.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1968",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_VAC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 606.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1968",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 4659.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1968",
+      "RP_MEASURE" : "DWELLINGS_POPSIZE",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 7180.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1968",
+      "RP_MEASURE" : "POP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 7745.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1968",
+      "RP_MEASURE" : "DEATH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1968",
+      "RP_MEASURE" : "BRTH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 0.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1975",
+      "RP_MEASURE" : "BRTH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1131.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1975",
+      "RP_MEASURE" : "DEATH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 519.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1975",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 2843.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1975",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_SEC_DW_OCC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 2996.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1975",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_VAC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 494.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1975",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 6333.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1975",
+      "RP_MEASURE" : "DWELLINGS_POPSIZE",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 7924.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1975",
+      "RP_MEASURE" : "POP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8393.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1982",
+      "RP_MEASURE" : "BRTH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 962.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1982",
+      "RP_MEASURE" : "DEATH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 465.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1982",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 3228.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1982",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_SEC_DW_OCC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 4530.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1982",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_VAC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 645.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1982",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8403.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1982",
+      "RP_MEASURE" : "DWELLINGS_POPSIZE",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8286.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1982",
+      "RP_MEASURE" : "POP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8746.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1990",
+      "RP_MEASURE" : "BRTH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1277.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1990",
+      "RP_MEASURE" : "DEATH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 513.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1990",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 4105.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1990",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_SEC_DW_OCC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 6839.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1990",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_VAC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 278.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1990",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 11222.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1990",
+      "RP_MEASURE" : "DWELLINGS_POPSIZE",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 9647.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1990",
+      "RP_MEASURE" : "POP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 9701.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1999",
+      "RP_MEASURE" : "BRTH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1427.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1999",
+      "RP_MEASURE" : "DEATH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 616.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1999",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 4355.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1999",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_SEC_DW_OCC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 7729.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1999",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_VAC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 529.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1999",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 12613.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1999",
+      "RP_MEASURE" : "DWELLINGS_POPSIZE",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 9779.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "1999",
+      "RP_MEASURE" : "POP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 9830.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2007",
+      "RP_MEASURE" : "BRTH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 996.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2007",
+      "RP_MEASURE" : "DEATH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 543.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2007",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 4254.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2007",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_SEC_DW_OCC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8846.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2007",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_VAC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 290.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2007",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 13390.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2007",
+      "RP_MEASURE" : "DWELLINGS_POPSIZE",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 9005.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2007",
+      "RP_MEASURE" : "POP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 9086.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2012",
+      "RP_MEASURE" : "BRTH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 575.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2012",
+      "RP_MEASURE" : "DEATH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 385.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2012",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 4240.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2012",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_SEC_DW_OCC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 9223.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2012",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_VAC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 394.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2012",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 13857.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2012",
+      "RP_MEASURE" : "DWELLINGS_POPSIZE",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8835.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2012",
+      "RP_MEASURE" : "POP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8882.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2017",
+      "RP_MEASURE" : "BRTH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 515.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2017",
+      "RP_MEASURE" : "DEATH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 364.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2017",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 4146.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2017",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_SEC_DW_OCC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 9758.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2017",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_VAC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 127.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2017",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 14031.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2017",
+      "RP_MEASURE" : "DWELLINGS_POPSIZE",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8474.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2017",
+      "RP_MEASURE" : "POP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8611.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "RP_MEASURE" : "BRTH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 597.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "RP_MEASURE" : "DEATH",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 462.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 4362.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_SEC_DW_OCC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 10159.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "DW_VAC"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 155.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "RP_MEASURE" : "DWELLINGS",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 14676.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "RP_MEASURE" : "DWELLINGS_POPSIZE",
+      "OCS" : "DW_MAIN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8597.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "NR"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "RP_MEASURE" : "POP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 8705.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "UNIT_MEASURE" : "KM2"
+    },
+    "dimensions" : {
+      "GEO" : "2026-COM-74056",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "RP_MEASURE" : "SUP",
+      "OCS" : "_T"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 116.53
+      }
+    }
+  } ],
+  "identifier" : "DS_RP_SERIE_HISTORIQUE",
+  "paging" : {
+    "first" : "https://api.insee.fr/melodi/data/DS_RP_SERIE_HISTORIQUE?GEO=COM-74056&page=1"
+  },
+  "publisher" : {
+    "id" : "INSEE",
+    "label" : [ {
+      "content" : "Institut national de la statistique et des etudes economiques (INSEE)",
+      "lang" : "fr"
+    }, {
+      "content" : "National Institute of Statistics and Economic Studies",
+      "lang" : "en"
+    } ]
+  },
+  "title" : {
+    "en" : "Historical series of population census ",
+    "fr" : "Série historique du recensement de la population "
+  }
+}

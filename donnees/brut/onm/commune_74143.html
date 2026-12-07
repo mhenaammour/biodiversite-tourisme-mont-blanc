@@ -1,0 +1,2513 @@
+<!doctype html>
+
+    <html lang='fr'>
+
+<head>
+    <base href="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+    
+    
+        Commune de Les Houches (74)
+    
+ | Observatoire National des Mammifères - SFEPM</title>
+    
+    
+
+     <script type=text/javascript src="/static/node_modules/popper.js/dist/umd/popper.js"></script>
+     <!-- Jquery -->
+     <link rel="stylesheet" href="/static/node_modules/jquery-ui-dist/jquery-ui.css" />
+     <script type=text/javascript src="/static/node_modules/jquery/dist/jquery.min.js"></script>
+     <script type=text/javascript src="/static/node_modules/jquery-ui-dist/jquery-ui.min.js"></script>
+     <script type="text/javascript" src="/static/node_modules/jquery-lazy/jquery.lazy.min.js"></script>
+     <!-- Bootstrap -->
+    <link rel="stylesheet" href="/static/node_modules/bootstrap/dist/css/bootstrap.min.css"/>
+    <script type=text/javascript src="/static/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="/static/node_modules/leaflet/dist/leaflet.css" />   
+    <link rel="stylesheet" href="/static/node_modules/leaflet.zoomhome/src/css/leaflet.zoomhome.css" />
+    <link rel="stylesheet" href="/static/node_modules/leaflet-fullscreen/dist/leaflet.fullscreen.css" />
+    <!-- Slick -->
+    <script src="/static/node_modules/slick-carousel/slick/slick.min.js"></script>
+    <link rel="stylesheet" href="/static/node_modules/slick-carousel/slick/slick-theme.css" />
+    <link rel="stylesheet" href="/static/node_modules/slick-carousel/slick/slick.css" />
+    <!-- fontawesome -->
+    <script src="/static/node_modules/fortawesome/fontawesome-free/js/all.min.js"></script>
+    <!-- CSS Application -->
+    <link rel="SHORTCUT ICON" href="/static/custom/images/favicon.ico">
+    <link rel="stylesheet" href="/static/css/atlas.css" />
+    <link rel="stylesheet" href="/static/css/index.css" />
+ 
+    
+    <!-- Additional assets -->
+    
+    
+   <!-- <script src="/static/node_modules/leaflet.markercluster/dist/leaflet.markercluster.js"></script>-->
+    <link rel="stylesheet" href="/static/node_modules/leaflet.markercluster/dist/MarkerCluster.css"/>
+    <link rel="stylesheet" href="/static/node_modules/leaflet.markercluster/dist/MarkerCluster.Default.css"/>
+    <!-- DataTable -->
+    <link rel="stylesheet" href="/static/node_modules/datatables.net-bs4/css/dataTables.bootstrap4.css"/>
+    <link rel="stylesheet" href="/static/css/listEspeces.css"/>
+    <link rel="stylesheet" href="/static/css/icones.css"/>
+    
+    <link rel="stylesheet" href="/static/custom/custom.css"/>
+    
+    
+
+</head>
+
+<body>
+    <header id="navbar">
+        
+
+<script type="text/javascript"> 
+    var language = '' ;
+</script>
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.1.0/css/flag-icon.min.css" rel="stylesheet">
+    <nav class="navbar navbar-expand-md navbar-light fixed-top bg-light" role="navigation">
+        <a class="navbar-brand" href="/">
+            <img class="logoStructure" src="/static/custom/images/logo-structure.png"/>
+        </a>
+        <a class="navbar-brand titreAppli" href="/">Observatoire National des Mammifères</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="navbar-nav mr-auto">
+            </div>
+            <div class="form-inline my-2 my-lg-0">
+                <div class="mr-sm-2">
+                    <i class="fas fa-search form-control-feedback"></i>
+                </div>
+                <form method="POST" action="" id='searchFormTaxons' role="search">
+                    <div class="form-group has-feedback">
+                        <input id="searchTaxons" type="text" class="form-control mr-sm-2 ajax-search small-placeholder"
+                               placeholder="Recherche par espèce&nbsp;&nbsp;&nbsp;" loading="false" style="width: 175px;"  />
+
+                    </div>
+                    <input id="hiddenInputTaxons" type="hidden"name="cd_ref"/>
+                </form>
+
+                <form class="form-inline my-2 my-lg-0" method="POST"
+                      onsubmit="completeAction('#searchFormCommunes', hiddenInputCommunes)" id='searchFormCommunes'
+                      action=""
+                      role="search">
+                    <div class="form-group has-feedback">
+                        <input id="searchCommunes" type="text" style="width: 175px;"
+                               class="form-control mr-sm-2 ajax-search small-placeholder"
+                               placeholder="Recherche par commune&nbsp;&nbsp;&nbsp;">
+                    </div>
+                    <input id="hiddenInputCommunes" type="hidden" name="insee">
+                </form>
+                <!--- Languages button and dropdown displaid if MULTILINGUAL is True-->
+                
+                
+                
+            </div>
+        </div>
+
+    </nav>
+
+
+    </header>
+
+    <sidebar id="sideBar">
+        <ul id="sidebar_menu" class="sidebar-nav">
+    <a href="/" id="menu-toggle" data-toggle="tooltip"
+       title="Retour à l'accueil" data-placement="right">
+        <li class="sidebar-brand"><span id="main_icon" class="fa fa-home"></span></li>
+    </a>
+    
+        
+            <a href="/presentation" data-toggle="tooltip"
+               title="Présentation de l&#39;observatoire" data-placement="right">
+                <li class="sidebar-brand"><span class="fas fa-question-circle"></span></li>
+            </a>
+        
+    
+        
+            <a href="https://ressources.sfepm.org/" target="_blank" data-toggle="tooltip"
+               title="Centre de ressources SFEPM" data-placement="right">
+                <li class="sidebar-brand"><span class="fas fa-book"></span></li>
+            </a>
+        
+    
+        
+            <a href="/partenaires" data-toggle="tooltip"
+               title="Partenaires" data-placement="right">
+                <li class="sidebar-brand"><span class="fas fa-handshake"></span></li>
+            </a>
+        
+    
+    
+
+  
+  <div class="sidebar-nav " >
+
+    <li class="sidebar-brand" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <span class="fas fa-th" title="Portails thématiques" data-toggle="tooltip" data-placement="right"></span>
+    </li>
+  
+    <ul class="dropdown-menu" data-placement="right">
+       
+        
+          <li class="sidebar-brand"><a href="/grp_taxo/chiropteres">Les Chiroptères</a></li>
+        
+       
+        
+          <li class="sidebar-brand"><a href="/grp_taxo/carnivores">Les Carnivores</a></li>
+        
+       
+        
+          <li class="sidebar-brand"><a href="/grp_taxo/petits_mammiferes"> Les Rongeurs, Musaraignes, Taupes et Hérisson </a></li>
+        
+       
+        
+          <li class="sidebar-brand"><a href="/grp_taxo/ongules">Les Ongulés</a></li>
+        
+       
+        
+          <li class="sidebar-brand"><a href="/grp_taxo/lagomorphes">Les Lagomorphes</a></li>
+        
+       
+        
+          <li class="sidebar-brand"><a href="/grp_taxo/primates">Les Primates</a></li>
+        
+       
+        
+          <li class="sidebar-brand"><a href="/grp_taxo/mammiferes_marins">Les Mammifères marins</a></li>
+        
+       
+        
+          <li class="sidebar-brand"><a href="/grp_taxo/autres">Les Autres mammifères</a></li>
+        
+      
+    </ul>
+
+  </div>
+
+  
+
+</ul>
+    </sidebar>
+    <main class="d-flex">
+            
+                
+            
+            
+    
+    <div class="container-fluid" id="page">
+        <div class="row h-100 flex-grow-1 p-0 m-0 border-bottom">
+        <div class="col-12 col-xl-4 col-lg-5 col-md-6 d-flex flex-column m-0 p-0">
+            <div class="bg-light text-center border-bottom border-right p-2">
+                
+                
+                    <h4><b> Commune de Les Houches (74)</b></h4>
+                
+                
+    <div class="container">
+        <div class="row mt-3">
+            <div class="col-sm center border-right">
+                <i class="fas fa-search"></i>
+                <br><strong>817</strong>
+                <br>observations
+            </div>
+            <div class="col-sm center border-right">
+                <i class="fas fa-leaf"></i>
+                <br><strong>32</strong>
+                <br>espèces
+            </div>
+            <div class="col-sm center">
+                <i class="fa fa-users"></i>
+                <br><strong>30</strong>
+                <br>observateurs
+            </div>
+        </div>
+    </div>
+
+            </div>
+            
+   
+        <style>
+            #taxonListItem:hover {
+                background-color: #cccccc;
+                cursor: pointer;
+            }
+
+        </style>
+    
+    <div class="bg-white border-right p-2">
+
+        <div class="col">
+            <input id="taxonInput" type="text" class="form-control  form-control-sm" placeholder="Filtrer les espèces">
+        </div>
+
+    </div>
+    <div id="taxonList" class="d-flex align-content-stretch bg-white flex-grow-1">
+        <ul class="list-group w-100">
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61119" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/61119_Chamois_male.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Chamois des Alpes
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Rupicapra rupicapra</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>136</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2023</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61119"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61000" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/61000_Christian-Konig_Cervus-elaphus_4.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Cerf élaphe
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Cervus elaphus</i> Linnaeus, 1758</span>
+                    </h5>
+
+                    <strong>134</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2023</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61000"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61057" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/61057_Chevreuil_dans_la_neige_au_mois_davril.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Chevreuil européen
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Capreolus capreolus</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>122</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2019</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61057"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60479" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60479_62_Pipistrelle_commune.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Pipistrelle commune
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Pipistrellus pipistrellus</i> (Schreber, 1774)</span>
+                    </h5>
+
+                    <strong>71</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2008</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60479"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61153" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/61153_48_ecureuil_roux.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Écureuil roux
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Sciurus vulgaris</i> Linnaeus, 1758</span>
+                    </h5>
+
+                    <strong>61</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2021</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61153"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60585" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60585_Christian-Konig_Vulpes-vulpes_Charente_1.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Renard roux
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Vulpes vulpes</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>45</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2021</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60585"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60981" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/60981_320_Sanglier.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Sanglier
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Sus scrofa</i> Linnaeus, 1758</span>
+                    </h5>
+
+                    <strong>38</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2021</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60981"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60636" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/60636_1076_Blaireau_europeen.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Blaireau européen
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Meles meles</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>37</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2020</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60636"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61143" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/61143_033395.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Marmotte des Alpes
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Marmota marmota</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>35</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2023</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61143"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60612" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60612_Lynx_boreal_Christian_Konig.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Lynx boréal
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Lynx lynx</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>24</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2011</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60612"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61699" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/61699_3872_Lievre_variable.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Lièvre variable
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Lepus timidus</i> Linnaeus, 1758</span>
+                    </h5>
+
+                    <strong>24</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2019</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61699"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60658" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60658_Martre_des_pins_Christian_Konig.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Martre des pins
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Martes martes</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>19</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2019</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60658"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61678" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/61678_Christian-Konig_Lepus-europaeus_Vendee2020_24.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Lièvre d&#39;Europe
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Lepus europaeus</i> Pallas, 1778</span>
+                    </h5>
+
+                    <strong>13</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2000</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61678"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61098" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/61098_bouquetin.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Bouquetin des Alpes
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Capra ibex</i> Linnaeus, 1758</span>
+                    </h5>
+
+                    <strong>11</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2023</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61098"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60461" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60461_Noctule_de_leisler_Christian_Konig.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Noctule de Leisler
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Nyctalus leisleri</i> (Kuhl, 1817)</span>
+                    </h5>
+
+                    <strong>7</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2008</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60461"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61002" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        <img class="mx-auto d-block INPNgroup"
+                             src="/static/images/picto_Mammiferes.png">
+
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            -
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Cervus elaphus elaphus</i> Linnaeus, 1758</span>
+                    </h5>
+
+                    <strong>6</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2018</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61002"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60249" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        <img class="mx-auto d-block INPNgroup"
+                             src="/static/images/picto_Mammiferes.png">
+
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Taupe d&#39;Europe
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Talpa europaea</i> Linnaeus, 1758</span>
+                    </h5>
+
+                    <strong>5</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2001</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60249"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61121" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        <img class="mx-auto d-block INPNgroup"
+                             src="/static/images/picto_Mammiferes.png">
+
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Chamois
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Rupicapra rupicapra rupicapra</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>5</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2012</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61121"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60686" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/60686_361_Hermine_blanche_en_pelage_dhiver.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Hermine
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Mustela erminea</i> Linnaeus, 1758</span>
+                    </h5>
+
+                    <strong>4</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2019</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60686"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60674" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60674_Christian-Konig_Martes-foina_Tchequie_47.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Fouine
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Martes foina</i> (Erxleben, 1777)</span>
+                    </h5>
+
+                    <strong>3</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>1995</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60674"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61636" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/61636_Musave14.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Muscardin
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Muscardinus avellanarius</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>3</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2025</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61636"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60015" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60015_47_Herisson.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Hérisson d&#39;Europe
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Erinaceus europaeus</i> Linnaeus, 1758</span>
+                    </h5>
+
+                    <strong>2</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>1986</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60015"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60490" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60490_40_Pipistrelle_de_Nathusius.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Pipistrelle de Nathusius
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Pipistrellus nathusii</i> (Keyserling & Blasius, 1839)</span>
+                    </h5>
+
+                    <strong>2</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2008</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60490"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60506" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60506_64_Vespere_de_savi.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Vespère de Savi
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Hypsugo savii</i> (Bonaparte, 1837)</span>
+                    </h5>
+
+                    <strong>2</strong> 
+                    observations <br>
+                    Dernière observation en  <strong>2008</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60506"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60106" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        <img class="mx-auto d-block INPNgroup"
+                             src="/static/images/picto_Mammiferes.png">
+
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Musaraigne alpine
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Sorex alpinus</i> Schinz, 1837</span>
+                    </h5>
+
+                    <strong>1</strong> observation <br>
+                    Dernière observation en  <strong>2006</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60106"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60123" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        <img class="mx-auto d-block INPNgroup"
+                             src="/static/images/picto_Mammiferes.png">
+
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Crossope de Miller
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Neomys milleri</i> Mottaz, 1907</span>
+                    </h5>
+
+                    <strong>1</strong> observation <br>
+                    Dernière observation en  <strong>2021</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60123"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60716" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60716_Christian-Konig_Mustela-nivalis_2.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Belette d&#39;Europe
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Mustela nivalis</i> Linnaeus, 1766</span>
+                    </h5>
+
+                    <strong>1</strong> observation <br>
+                    Dernière observation en  <strong>2017</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60716"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="60822" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/60822_Raton_laveur_Christian_Konig.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Raton laveur
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Procyon lotor</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>1</strong> observation <br>
+                    Dernière observation en  <strong>2019</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/60822"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61290" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/61290_2023_Campagnol_roussatre.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Campagnol roussâtre
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Clethrionomys glareolus</i> (Schreber, 1780)</span>
+                    </h5>
+
+                    <strong>1</strong> observation <br>
+                    Dernière observation en  <strong>2018</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61290"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61510" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/61510_55_Apodemus_sylvaticus.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Mulot sylvestre
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Apodemus sylvaticus</i> (Linnaeus, 1758)</span>
+                    </h5>
+
+                    <strong>1</strong> observation <br>
+                    Dernière observation en  <strong>2018</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61510"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="61618" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub/https://geonature.ecrins-parcnational.fr/api/media/taxhub/61618_2049_Lerot.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Lérot
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Eliomys quercinus</i> (Linnaeus, 1766)</span>
+                    </h5>
+
+                    <strong>1</strong> observation <br>
+                    Dernière observation en  <strong>1985</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/61618"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+                <li id="taxonListItem" class="media border-bottom p-2" area-code="74143"
+                    cdRef="79303" data-toggle="tooltip"
+                    data-original-title="Voir les observations sur le territoire">
+                <span class="d-none">Mammiferes</span>
+                <div class="pictoImgList mr-2" data-toggle="tooltip" data-original-title="Mammiferes"
+                     data-placement="right">
+                    
+                        
+                            
+                        
+                        <img class="pictoImgList" src="https://observatoire-mammiferes.fr/geonature/api/media/taxhub//espece/79303_19_Pipistrellus_kuhlii.jpg">
+                    
+                </div>
+                <div class="media-body">
+            <span class="float-right">
+                                               
+                
+
+            </span>
+                    <h5 class="mt-0 mb-1 ">
+                        
+                            <a data-toggle="tooltip"
+                               data-placement="right"><i class="fas fa-eye fa-fw"> </i></a>
+                        
+                        <strong>
+                            Pipistrelle de Kuhl
+                        </strong></h5>
+                    <h5>
+                        <span id="name"><i>Pipistrellus kuhlii</i> (Natterer <i>in</i> Kuhl, 1817)</span>
+                    </h5>
+
+                    <strong>1</strong> observation <br>
+                    Dernière observation en  <strong>2008</strong>
+                    <span class="float-right">
+                    <a class="badge badge-primary" href="/espece/79303"
+                       data-toggle="tooltip"
+                       title="Voir la fiche espèce" data-placement="left">
+                        <i class="fas fa-list fa-fw"></i> Fiche espèce</i>
+                    </a>
+                    </span>
+
+                </div>
+            
+        </ul>
+    </div>
+
+        </div>
+        <div class="col-12 col-xl-8 col-lg-7 col-md-6 d-flex flex-column m-0 p-0">
+            <div class="bg-light p-2">
+                
+                    <h5 id="titleMap"><i class="fa fa-map"></i> 100 dernières observations dans la commune de
+                        <i>Les Houches (74)</i></h5>
+                
+            </div>
+            <div class="d-flex align-content-stretch bg-warning flex-grow-1">
+                <div class="d-flex flex-grow-1">
+                    
+    <div id="loaderSpinner" class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+        <span class="sr-only">Chargement...</span>
+    </div>
+
+                    <div id="map" style="height: unset;flex:1;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    
+
+
+
+    </main>
+
+    
+        <main class="d-flex mt-0">
+            <div class="container-fluid">
+                <div class="mt-3">
+        
+                </div>
+                <div class="mt-4">
+        
+<div class="card mt-0">
+  <div class="panel-body" style="background-color: white;">
+    <div class="row" style="padding: 0%;">
+      <div class="container-fluid" style="padding: 0px 0% 0px 0%;">
+        <section class="partner-logos slidepartenaireindexr">
+
+          
+            
+              <div class="slidepartenaireindex">
+                <a href="https://altichiromontagne.wixsite.com/projet" target="_blank" title="Altichiro">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Altichiro.jpg"
+                         alt="Altichiro"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.maisondelachauvesouris.com/association-amikiro/" target="_blank" title="Amikiro">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Amikiro.png"
+                         alt="Amikiro"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://ariegenature.fr/" target="_blank" title="ANA - CENAriege">
+                  
+                    <img src="/static/custom/images/logo_partenaires/ANA-CEN%20Ari%C3%A8ge.png"
+                         alt="ANA - CENAriege"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.arnica-montana.org/" target="_blank" title="Arnica Montana">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Arnica%20Montana.jpg"
+                         alt="Arnica Montana"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.hfs-centre.com/" target="_blank" title="Association Cap Biodiversité France">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Association%20Cap%20Biodiversit%C3%A9%20France.jpg"
+                         alt="Association Cap Biodiversité France"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.anvl.fr/" target="_blank" title="Association des Naturalistes de la Vallée du Loing et du massif de Fontainebleau">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Association%20Naturaliste%20Vall%C3%A9e%20du%20Long.png"
+                         alt="Association des Naturalistes de la Vallée du Loing et du massif de Fontainebleau"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.affo-nature.org/" target="_blank" title="Association Faune et Flore de l&#39;Orne">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Association%20Faune%20et%20Flore%20de%20l&#39;Orne.png"
+                         alt="Association Faune et Flore de l&#39;Orne"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.alepe48.fr/" target="_blank" title="Association Lozérienne pour l&#39;Etude et la Protection de l&#39;Environnement">
+                  
+                    <img src="/static/custom/images/logo_partenaires/ALEPE.jpg"
+                         alt="Association Lozérienne pour l&#39;Etude et la Protection de l&#39;Environnement"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://azimut230.fr/" target="_blank" title="Azimut230">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Azimut230.png"
+                         alt="Azimut230"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.bretagne-vivante.org/" target="_blank" title="Bretagne Vivante">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Bretagne%20Vivante.png"
+                         alt="Bretagne Vivante"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://cen-champagne-ardenne.org/" target="_blank" title="CEN Champagne-Ardennes">
+                  
+                    <img src="/static/custom/images/logo_partenaires/CEN%20Champagne-Ardennes.jpg"
+                         alt="CEN Champagne-Ardennes"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.cen-occitanie.org/" target="_blank" title="CEN Occitanie">
+                  
+                    <img src="/static/custom/images/logo_partenaires/CEN%20Occitanie.png"
+                         alt="CEN Occitanie"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.cen-rhonealpes.fr/" target="_blank" title="CEN Rhône-Alpes">
+                  
+                    <img src="/static/custom/images/logo_partenaires/CENN%20Rh%C3%B4ne-Alpes.png"
+                         alt="CEN Rhône-Alpes"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.charente-nature.org/" target="_blank" title="Charente Nature">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Charente%20Nature.png"
+                         alt="Charente Nature"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.chauvequipeut.org/a-propos#:~:text=Chauve%2Dqui%2Dpeut%20est%20une,elles%20occupent%20et%20des%20milieux." target="_blank" title="Chauve-qui-peut">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Chauve%20qui%20peut.png"
+                         alt="Chauve-qui-peut"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.chauve-souris-auvergne.fr/" target="_blank" title="Chauve-Souris Auvergne">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Chauve-souris%20Auvergne.png"
+                         alt="Chauve-Souris Auvergne"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.cmnf.fr/" target="_blank" title="Coordination Mammalogique du Nord de la France">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Coordination%20Mammalogique%20Nord%20de%20la%20France.jpg"
+                         alt="Coordination Mammalogique du Nord de la France"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://paysdelaloire.lpo.fr/" target="_blank" title="Coordination régionale LPO Pays de la Loire">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Coordination%20r%C3%A9gionale%20LPO%20Pays%20de%20la%20Loire.png"
+                         alt="Coordination régionale LPO Pays de la Loire"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.cpepesc-lorraine.fr/" target="_blank" title="CPEPESC Lorraine">
+                  
+                    <img src="/static/custom/images/logo_partenaires/CPEPESC%20Lorraine.png"
+                         alt="CPEPESC Lorraine"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.cpieloireanjou.fr/accueil/" target="_blank" title="CPIE Loire Anjou">
+                  
+                    <img src="/static/custom/images/logo_partenaires/CPIE-loire-anjou.jpg"
+                         alt="CPIE Loire Anjou"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.saint-pierre-et-miquelon.gouv.fr/Services-de-l-Etat/Les-services-de-l-Etat/La-Direction-des-Territoires-de-l-Alimentation-et-de-la-Mer-DTAM" target="_blank" title="Direction des Territoires, de l&#39;Alimentation et de la Mer de Saint-Pierre-et-Miquelon">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Direction%20DTAM%20SPM.png"
+                         alt="Direction des Territoires, de l&#39;Alimentation et de la Mer de Saint-Pierre-et-Miquelon"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.fibernature.com/" target="_blank" title="Fiber Nature">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Fiber%20Nature.jpg"
+                         alt="Fiber Nature"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.fne-aura.org/haute-savoie/" target="_blank" title="France Nature Environnement Haute-Savoie">
+                  
+                    <img src="/static/custom/images/logo_partenaires/France%20Nature%20Environnement%2074.jpg"
+                         alt="France Nature Environnement Haute-Savoie"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.fne-aura.org/loire/" target="_blank" title="France Nature Environnement Loire">
+                  
+                    <img src="/static/custom/images/logo_partenaires/France%20Nature%20Environnement%20Loire.png"
+                         alt="France Nature Environnement Loire"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="http://chauvesouriscorse.fr" target="_blank" title="Groupe Chiroptères Corse">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Groupe%20Chiropt%C3%A8res%20Corse.jpg"
+                         alt="Groupe Chiroptères Corse"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="http://grifs.fr/" target="_blank" title="Groupe de Recherche et d&#39;Investigation sur la Faune Sauvage">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Groupe%20de%20Recherche%20et%20d&#39;Investigation%20sur%20la%20Faune%20Sauvage.png"
+                         alt="Groupe de Recherche et d&#39;Investigation sur la Faune Sauvage"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="None" target="_blank" title="Groupe de Recherches et d&#39;Information sur la Faune dans les Ecosystèmes de Montagne">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Groupe%20de%20Recherche%20et%20d&#39;Information%20sur%20la%20Faune%20dans%20les%20Ecosyst%C3%A8mes%20de%20Montagne.jpg"
+                         alt="Groupe de Recherches et d&#39;Information sur la Faune dans les Ecosystèmes de Montagne"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="http://gmb.bzh/" target="_blank" title="Groupe Mammalogique Breton">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Groupe%20Mammalogique%20Breton.jpg"
+                         alt="Groupe Mammalogique Breton"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="http://mammiferes.org/" target="_blank" title="Groupe Mammalogique d&#39;Auvergne">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Groupe%20Mammalogique%20d&#39;Auvergne.png"
+                         alt="Groupe Mammalogique d&#39;Auvergne"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="http://gmhl.asso.fr/" target="_blank" title="Groupe Mammalogique et Herpétologique du Limousin">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Groupe%20Mammalogique%20et%20Herp%C3%A9tologique%20du%20Limousin.png"
+                         alt="Groupe Mammalogique et Herpétologique du Limousin"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="http://gmn.asso.fr/" target="_blank" title="Groupe Mammalogique Normand">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Groupe%20Mammalogique%20Normand.jpg"
+                         alt="Groupe Mammalogique Normand"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://loparvi.fr/" target="_blank" title="LO Parvi">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Lo%20Parvi.jpg"
+                         alt="LO Parvi"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://lpo-anjou.org/" target="_blank" title="LPO Anjou">
+                  
+                    <img src="/static/custom/images/logo_partenaires/LPO%20Anjou.png"
+                         alt="LPO Anjou"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.lpo.fr/lpo-locales/lpo-bourgogne-franche-comte" target="_blank" title="LPO BFC">
+                  
+                    <img src="/static/custom/images/logo_partenaires/LPO%20Bourgogne%20Franche-Comt%C3%A9.png"
+                         alt="LPO BFC"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.lpo.fr/lpo-locales/lpo-centre-val-de-loire" target="_blank" title="LPO Centre-Val de Loire">
+                  
+                    <img src="/static/custom/images/logo_partenaires/LPO%20Centre-Val%20de%20Loire.png"
+                         alt="LPO Centre-Val de Loire"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.lpo.fr/lpo-locales/lpo-ile-de-france" target="_blank" title="LPO Ile-de-France">
+                  
+                    <img src="/static/custom/images/logo_partenaires/LPO%20Ile-de-France.jpg"
+                         alt="LPO Ile-de-France"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://paca.lpo.fr/" target="_blank" title="LPO PACA">
+                  
+                    <img src="/static/custom/images/logo_partenaires/LPO%20PACA.png"
+                         alt="LPO PACA"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://sarthe.lpo.fr/" target="_blank" title="LPO Sarthe">
+                  
+                    <img src="/static/custom/images/logo_partenaires/LPO%20Sarthe.png"
+                         alt="LPO Sarthe"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://vendee.lpo.fr/" target="_blank" title="LPO Vendée">
+                  
+                    <img src="/static/custom/images/logo_partenaires/LPO%20Vend%C3%A9e.png"
+                         alt="LPO Vendée"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.mayennenatureenvironnement.fr/" target="_blank" title="Mayenne Nature Environnement">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Mayenne%20Nature%20Environnement.jpg"
+                         alt="Mayenne Nature Environnement"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="http://www.museum-bourges.net/" target="_blank" title="Muséum d&#39;Histoire Naturelle de Bourges">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Mus%C3%A9um%20d&#39;Histoire%20Naturelle%20de%20Bourges.jpg"
+                         alt="Muséum d&#39;Histoire Naturelle de Bourges"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.geneve.ch/museum-histoire-naturelle" target="_blank" title="Muséum d&#39;Histoire Naturelle de Genève">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Mus%C3%A9um%20Gen%C3%A8ve.png"
+                         alt="Muséum d&#39;Histoire Naturelle de Genève"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.parc-naturel-chevreuse.fr/" target="_blank" title="Parc Naturel régional de la Haute Vallée de Chevreuse">
+                  
+                    <img src="/static/custom/images/logo_partenaires/PNR%20Haute%20Vall%C3%A9e%20Chevreuse.png"
+                         alt="Parc Naturel régional de la Haute Vallée de Chevreuse"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.parc-ballons-vosges.fr/" target="_blank" title="Parc Naturel régional des Ballons des Vosges">
+                  
+                    <img src="/static/custom/images/logo_partenaires/PNR%20Ballons%20des%20Vosges.jpg"
+                         alt="Parc Naturel régional des Ballons des Vosges"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://pnr.parc-marais-poitevin.fr/" target="_blank" title="Parc Naturel régional du Marais Poitevin">
+                  
+                    <img src="/static/custom/images/logo_partenaires/PNR%20Marais%20Poitevin.png"
+                         alt="Parc Naturel régional du Marais Poitevin"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.parc-naturel-normandie-maine.fr/" target="_blank" title="Parc Naturel régional Normandie-Maine">
+                  
+                    <img src="/static/custom/images/logo_partenaires/PNR%20Normandie-Maine.png"
+                         alt="Parc Naturel régional Normandie-Maine"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="http://www.picardie-nature.org/" target="_blank" title="Picardie Nature">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Picardie%20Nature.jpg"
+                         alt="Picardie Nature"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.parc-landes-de-gascogne.fr/" target="_blank" title="PNR Landes Gascogne">
+                  
+                    <img src="/static/custom/images/logo_partenaires/PNR%20Landes%20Gascogne.jpg"
+                         alt="PNR Landes Gascogne"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.province-nord.nc/" target="_blank" title="Province Nord de la Nouvelle Calédonie">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Province%20Nord%20Nouvelle%20Cal%C3%A9donie.png"
+                         alt="Province Nord de la Nouvelle Calédonie"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.province-sud.nc/" target="_blank" title="Province Sud de la Nouvelle Calédonie">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Province%20Sud%20Nouvelle%20Cal%C3%A9donie.png"
+                         alt="Province Sud de la Nouvelle Calédonie"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="http://www.shna-autun.net/" target="_blank" title="Société d&#39;Histoire Naturelle d&#39;Autun">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Soci%C3%A9t%C3%A9%20d&#39;Histoire%20Naturelle%20d&#39;Autun.png"
+                         alt="Société d&#39;Histoire Naturelle d&#39;Autun"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.sologne-nature.org/" target="_blank" title="Sologne Nature Environnement">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Sologne%20Nature%20Environnement.jpg"
+                         alt="Sologne Nature Environnement"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.tereo-eren.fr/" target="_blank" title="TEREO">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Tereo.jpg"
+                         alt="TEREO"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.le-tichodrome.fr/" target="_blank" title="Trichodrome">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Trichodrome.png"
+                         alt="Trichodrome"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.urcpie-paysdelaloire.org/" target="_blank" title="URCPIE Pays de la Loire">
+                  
+                    <img src="/static/custom/images/logo_partenaires/URCPiE%20Pays-de-la-Loire.png"
+                         alt="URCPIE Pays de la Loire"/>
+                  
+                </a>
+              </div>
+            
+              <div class="slidepartenaireindex">
+                <a href="https://www.vienne-nature.fr/" target="_blank" title="Vienne Nature">
+                  
+                    <img src="/static/custom/images/logo_partenaires/Vienne%20Nature.png"
+                         alt="Vienne Nature"/>
+                  
+                </a>
+              </div>
+            
+          
+
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.partner-logos').slick({
+      infinite: true,
+      dots: false,
+      slidesToShow: 10,
+      slidesToScroll: 5,
+      centerMode: false,
+      autoplay: true,
+      autoplaySpeed: 0,
+	  speed: 10000,           // durée pour défiler toutes les slides visibles (ajuste selon la vitesse souhaitée)
+      cssEase: 'linear',     // défilement linéaire, sans à-coups
+      variableWidth: true,   // chaque slide prend juste la largeur de son logo
+      arrows: false,         // optionnel : cache les flèches
+      pauseOnHover: true,   // ne s'arrête pas au survol
+      responsive: [
+        { breakpoint: 1024, settings: { slidesToShow: 3 } },
+        { breakpoint: 600,  settings: { slidesToShow: 2 } },
+        { breakpoint: 480,  settings: { slidesToShow: 1 } }
+      ]
+    });
+  });
+</script>
+
+                </div>
+                <div class="mt-4" style="text-align: center;">
+        <small>
+    <a href="/">Accueil</a> |
+    <a href="https://www.sfepm.org/" target="_blank">SFEPM</a> |
+    <a data-toggle="modal" href="/static/custom/templates/credits.html"
+       data-target="#modalCredits">Conception et crédits</a> |
+    <a data-toggle="modal" href="/static/custom/templates/mentions-legales.html"
+       data-target="#modalMentions">Mentions légales</a>
+</small>
+
+<div>
+<small class="text-muted">
+    Observatoire National des Mammifères - Observatoire National des Mammifères du SFEPM, 2024
+    <br/>
+    Réalisé avec <a href="https://github.com/PnX-SI/GeoNature-atlas" target="_blank">GeoNature-atlas</a>, développé par le
+    <a href="http://www.ecrins-parcnational.fr" target="_blank">Parc national des Écrins</a>
+</small>
+</div>
+
+<div class="modal fade text-justify" id="modalCredits">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h3>Conception et crédits</h3>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" class="text-white">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                 <div class="modal-body credits">
+  <p>
+    Copyright © 2021 SFEPM. Tous droits réservés.
+  </p>
+  <p>
+    L'ONM est basé sur l'outil opensource <a href="https://github.com/PnX-SI/GeoNature-atlas" target="_blank">GeoNature-atlas</a>, 
+    développé par le Parc national des Ecrins (Théo Lechemia, Gil Deluermoz et Camille Monchicourt) et une communauté de contributeurs.
+    <br/>
+    Il fait partie d'un ensemble d'outils développé par le parc national et ses partenaires, pour pouvoir saisir, gérer et traiter les 
+    données des différents protocoles faune et flore : <a href="https://geonature.fr" target="_blank">https://geonature.fr</a>.
+    <br/>
+    Ces outils sont déployés pour la SFEPM par Jacques Blenner.
+  </p>
+  <h3>Rédaction :</h3>
+  <p>
+    Fanny Paperin-Carillo, Audrey Savouré-Soubelet
+  </p>
+  <h3>Crédits photos :</h3>
+  <p>
+    Mentionnés en pied de page des photos. SFEPM
+  </p>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade text-justify" id="modalMentions">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h3>Mentions légales</h3>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" class="text-white">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-body credits">
+  <p>
+    Vous êtes sur le site officiel de l'Observatoire National des Mammifères.
+  </p>
+  <p>
+    Adresse : 19 allée René Ménard - 18000 BOURGES
+    Tél : +33(0)2 48 70 40 03
+  </p>
+  <h3>Responsable de publication</h3>
+  <p>
+    Directeur de la publication, responsable légal : Thoma Ruys, Président.<br/>
+    Ce site a pour objectif de mettre à disposition les observations et les connaissances recueillies par nos partenaires sur les mammifères et sensibiliser au respect de l'environnement.
+  </p>
+  <h3>Réalisation du site Internet</h3>
+  <p>
+    Le contenu éditiorial et, sauf mention particulière, l'essentiel des productions photographiques sont réalisés par les équipes de la SFEPM.<br/>
+    Coordination : Fanny Paperin-Carillo.
+  </p>
+  <p>
+    La conception graphique et technique sont effectués par le pôle Système d'informations de la SFEPM.
+  </p>
+  <h3>Serveurs et hébergements</h3>
+  <p>
+    Société OVH, RCS Roubaix-Tourcoing B 424 761 419<br/>
+    2, rue Kellerman, 59100 Roubaix
+  </p>
+  <h3>Traitement et protection des données</h3> 
+  <p>
+    - Les données personnelles recueillies sur le site résultent de la communication volontaire d'une adresse de courrier électronique lors de l'envoi d'un formulaire. Les adresses électroniques ainsi recueillies ne servent qu'à transmettre les éléments d'information demandés.<br/>
+    - Les adresses électroniques collectées ne feront l'objet d'aucune cession à des tiers. La SFEPM n'utilise pas de procédés de collecte automatisée de données (cookies, applet java ou active X).<br/>
+    - La loi "Informatique et Libertés" du 6 janvier 1978 modifiée par la loi du 6 août 2004 encadre la mise en oeuvre des fichiers ou des traitements de données à caractère personnel qu'ils soient automatisés ou manuels.<br/>
+    Vous disposez d'un droit d'accès, de modification, de rectification et de suppression des données qui vous concernent (art. 34 de la loi "Informatique et Libertés").<br/>
+    Vous pouvez l'exercer par courriel en le précisant lors de votre demande.
+  </p>
+  <h3>Établissements de liens</h3> 
+  <p>
+    - Lien depuis des sites tiers vers observatoire-mammiferes.fr : la SFEPM autorise la mise en place d'un lien hypertexte depuis n'importe quel site Internet (sous réserve d'une information préalable), à l'exclusion de ceux diffusant des informations à caractère polémique, pornographique, xénophobe ou pouvant, dans une plus large mesure porter atteinte à la sensibilité du plus grand nombre. Le site doit apparaître dans une nouvelle fenêtre. Les pages du site ne doivent en aucun cas être intégrées à l'intérieur des pages d'un autre site (Frame ou iframe). Dans tous les cas, la SFEPM se réserve le droit de demander la suppression d'un lien si il estime que le référent (site source) ne respecte pas les règles ainsi définies.
+  </p>
+  <p>
+    - Lien depuis biodiversite.ecrins-parcnational.fr vers des sites tiers : La SFEPM se réserve le droit de "pointer" vers des sites tiers. Accéder à ces liens ne vous fait pas quitter le site de l'ONM. Les sites cibles ne sont pas sous le contrôle de la SFEPM, par conséquent celle-ci n'est pas responsable du contenu de ces sites, des liens qu'ils contiennent, ni des changements ou mises à jour qui leur sont apportés.
+  </p>
+  <h3>Diffusion des données</h3>
+  <p>
+    Les informations présentées dans l'ONM sont des documents administratifs régis par le Code des relations entre le public et l'administration :
+  </p>
+  <p>
+    <b>1. Modalités de diffusion</b>
+  </p>
+  <p>  
+    Article L300- 1 :<br/>
+    « Le droit de toute personne à l'information est précisé et garanti par les dispositions des titres Ier, III et IV du présent livre en ce qui concerne la liberté d'accès aux documents administratifs. »
+  </p>
+  <p>
+    Article L300-2 :<br/>
+    « Sont considérés comme documents administratifs, au sens des titres Ier, III et IV du présent livre, quels que soient leur date, leur lieu de conservation, leur forme et leur support, les documents produits ou reçus, dans le cadre de leur mission de service public, par l'Etat, les collectivités territoriales ainsi que par les autres personnes de droit public ou les personnes de droit privé chargées d'une telle mission (...) »
+  </p>
+  <p>
+    Article L300-4 :<br/>
+    Toute mise à disposition effectuée sous forme électronique en application du présent livre se fait dans un standard ouvert, aisément réutilisable et exploitable par un système de traitement automatisé. 
+  </p>
+  <p>
+    Article L312-1-1 :<br/>
+    « Sous réserve des articles L. 311-5 et L. 311-6 et lorsque ces documents sont disponibles sous forme électronique, les administrations (...) publient en ligne les documents administratifs suivants :
+    <br/>
+    (...)<br/>
+    3° Les bases de données, mises à jour de façon régulière, qu'elles produisent ou qu'elles reçoivent et qui ne font pas l'objet d'une diffusion publique par ailleurs ;
+    <br/>
+    (...)
+  </p>
+  <p>
+    <b>2. Modalités de non diffusion</b>
+  </p>
+  <p>
+    L'ONM présente l'ensemble des observations réalisées par les partenaires de la SFEPM depuis sa création. La SFEPM pourrait ne pas communiquer des informations dans le respect du cadre juridique suivant :
+  </p>
+  <p>
+    L'article L311-5 précise les documents qui ne sont pas communicables :<br/>
+    Ne sont pas communicables les documents administratifs dont la consultation ou la communication porterait atteinte à (…) et aux cas définis à l'article L. 124-4 du code de l'environnement :
+  </p>
+  <p>
+    Article L124-4 du Code de l'Environnement :<br/>
+    I.-Après avoir apprécié l'intérêt d'une communication, l'autorité publique peut rejeter la demande d'une information relative à l'environnement dont la consultation ou la communication porte atteinte : 
+    <br/>
+    (...)<br/>
+    2° A la protection de l'environnement auquel elle se rapporte ; <br/>
+    <br/>
+    3° Aux intérêts de la personne physique ayant fourni, sans y être contrainte par une disposition législative ou réglementaire ou par un acte d'une autorité administrative ou juridictionnelle, l'information demandée sans consentir à sa divulgation ; 
+    <br/>
+    (...)
+  </p>
+  <p>
+    Article L311-14 :<br/>
+    « Toute décision de refus d'accès aux documents administratifs est notifiée au demandeur sous la forme d'une décision écrite motivée comportant l'indication des voies et délais de recours.»
+  </p>
+  <p>
+    <b>3. Modalités de réutilisation des informations</b>
+  </p>
+  <p>
+    Article L321-1 :<br/>
+    « Les informations publiques figurant dans des documents communiqués ou publiés par les administrations mentionnées au premier alinéa de l'article L. 300-2 peuvent être utilisées par toute personne qui le souhaite à d'autres fins que celles de la mission de service public pour les besoins de laquelle les documents ont été produits ou reçus.
+    <br/>
+    Les limites et conditions de cette réutilisation sont régies par le présent titre. »
+  </p>
+  <p>
+    Article L322-1 :<br/>
+    « Sauf accord de l'administration, la réutilisation des informations publiques est soumise à la condition que ces dernières ne soient pas altérées, que leur sens ne soit pas dénaturé et que leurs sources et la date de leur dernière mise à jour soient mentionnées. »
+  </p>
+  <p>
+    <b>4. Sanctions</b>
+  </p>
+  <p>
+    Article L326-1 :<br/>
+    « Toute personne réutilisant des informations publiques en violation des prescriptions mentionnées aux deuxième et troisième alinéas du présent article est passible d'une amende prononcée par la commission mentionnée au titre IV.
+    <br/>
+    Le montant maximum de l'amende est égal à celui prévu par l'article 131-13 du code pénal pour les contraventions de 5e classe lorsque des informations publiques ont été réutilisées à des fins non commerciales en méconnaissance des dispositions de l'article L. 322-1 ou des conditions de réutilisation prévues par une licence délivrée à cet effet ou en violation de l'obligation d'obtenir une licence.
+    <br/>
+    Lorsque des informations publiques ont été réutilisées à des fins commerciales en méconnaissance des dispositions de l'article L. 322-1 ou des conditions de réutilisation prévues par une licence délivrée à cet effet ou en violation de l'obligation d'obtenir une licence, le montant de l'amende est proportionné à la gravité du manquement commis et aux avantages tirés de ce manquement.
+    <br/>
+    Pour l'application du troisième alinéa, le montant de l'amende prononcée pour sanctionner un premier manquement ne peut excéder un million d'euros. En cas de manquement réitéré dans les cinq années à compter de la date à laquelle la sanction précédemment prononcée est devenue définitive, il ne peut excéder deux millions d'euros ou, s'agissant d'une entreprise, 5 % du chiffre d'affaires hors taxes du dernier exercice clos dans la limite de deux millions d'euros.
+    <br/>
+    La commission mentionnée au titre IV peut, à la place ou en sus de l'amende, interdire à l'auteur d'une infraction la réutilisation d'informations publiques pendant une durée maximale de deux ans. Cette durée peut être portée à cinq ans en cas de récidive dans les cinq ans suivant le premier manquement.
+    <br/>
+    La commission peut également ordonner la publication de la sanction aux frais de celui qui en est l'objet selon des modalités fixées par décret en Conseil d'Etat.
+    <br/>
+    Les amendes sont recouvrées comme les créances de l'Etat étrangères à l'impôt et au domaine.
+  </p>
+  <h3>Dispositions légales - Propriété</h3> 
+  <p>
+    Le fait d'accéder au site ne donne pas le droit de l'utiliser sans l'accord de la SFEPM : tous les droits de reproduction sont réservés en vertu de l'article L.122-4 du code de la Propriété intellectuelle.<br/>
+    Toute utilisation des ressources (photographiques, iconographiques, textuelles ou relatives à la forme, la mise en page, la structure, les logotypes et les documents téléchargeables...) présentes sur ce site doit faire l'objet d'une autorisation express de la SFEPM.<br/>
+    À titre principal, la SFEPM concède une autorisation de visualisation du contenu du site.
+  </p>
+  <!--<p>
+    Voir aussi la charte graphique pour l'<a href="http://www.ecrins-parcnational.fr/logos-et-photos-mode-demploi" target="_blank">utilisation des logos et photos</a>.
+  </p>-->
+  <p>
+    <b>Responsabilité</b>
+  </p>
+  <p>
+    La SFEPM s'efforce de maximiser l'exactitude des informations mais ne peut la garantir ni en établir l'exhaustivité. La SFEPM décline donc toute responsabilité en cas d'erreur ou d'omission.<br/>
+    La SFEPM se réserve le droit de modifier, tout ou partie des informations contenues dans les pages de ce site Internet, à tout moment et sans notification préalable.<br/>
+    Il appartient à l'utilisateur de ce site de prendre toutes les mesures appropriées de façon à protéger ses propres données et/ou logiciels de la contamination par d'éventuels virus circulant sur le réseau Internet. De manière générale, la SFEPM décline toute responsabilité à un éventuel dommage survenu pendant la consultation du présent site.<br/>
+  </p>
+  <p>
+    <b>Lois de référence</b>
+  </p>
+  <p>
+    Loi 78-17 du 6 janvier 1978 Loi relative à l'informatique, aux fichiers et aux libertés<br/>
+    Loi du 29 juillet 1881 Loi sur la liberté de la presse
+  </p>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Script Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JT98KPRLHV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-JT98KPRLHV');
+    </script>
+
+                </div>
+            </div>
+        </main>
+    
+</body>
+    
+    <!-- Leaflet js -->
+    <script src="/static/node_modules/leaflet/dist/leaflet.js"></script>
+    <script src="/static/node_modules/leaflet.zoomhome/dist/leaflet.zoomhome.js"></script>
+    <script src="/static/node_modules/leaflet-fullscreen/dist/Leaflet.fullscreen.min.js"></script>
+    <script> var configuration = {"AFFICHAGE_DERNIERES_OBS": false, "AFFICHAGE_EN_CE_MOMENT": false, "AFFICHAGE_FOOTER": true, "AFFICHAGE_INTRODUCTION": true, "AFFICHAGE_LOGOS_HOME": false, "AFFICHAGE_MAILLE": true, "AFFICHAGE_NOUVELLES_ESPECES": false, "AFFICHAGE_RANG_STAT": false, "AFFICHAGE_RECHERCHE_AVANCEE": false, "AFFICHAGE_STAT_GLOBALES": true, "ATTR_AUDIO": 5, "ATTR_CHOROLOGIE": 103, "ATTR_COMMENTAIRE": 101, "ATTR_DAILYMOTION": 8, "ATTR_DESC": 100, "ATTR_LIEN": 3, "ATTR_MAIN_PHOTO": 1, "ATTR_MILIEU": 102, "ATTR_OTHER_PHOTO": 2, "ATTR_PDF": 4, "ATTR_VIDEO_HEBERGEE": 6, "ATTR_VIMEO": 9, "ATTR_YOUTUBE": 7, "AVAILABLE_LANGUAGES": {"en": {"flag_icon": "flag-icon-gb", "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "name": "English"}, "fr": {"flag_icon": "flag-icon-fr", "months": ["Janvier", "F\u00e9vrier", "Mars", "Avril", "Mai", "Juin", "Juillet", "Ao\u00fbt", "Septembre", "Octobre", "Novembre", "Decembre"], "name": "Fran\u00e7ais"}, "it": {"flag_icon": "flag-icon-it", "months": ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"], "name": "Italiano"}}, "CUSTOM_LOGO_LINK": "", "DEFAULT_LANGUAGE": "fr", "DISPLAY_OBSERVERS": false, "DISPLAY_PATRIMONIALITE": false, "GLOSSAIRE": false, "ID_GOOGLE_ANALYTICS": "G-JT98KPRLHV", "IGNAPIKEY": "", "INTERACTIVE_MAP_LIST": true, "LIMIT_CLUSTER_POINT": 1000, "LIMIT_FICHE_LISTE_HIERARCHY": 28, "LIMIT_RANG_TAXONOMIQUE_HIERARCHIE": 13, "MAP": {"BORDERS_COLOR": "#999999", "BORDERS_WEIGHT": 0, "ENABLE_SCALE": true, "ENABLE_SLIDER": true, "FIRST_MAP": {"attribution": "\u0026copy; OpenStreetMap", "tileName": "OpenStreetMap", "url": "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png"}, "LAT_LONG": [46.8, 2.55], "MASK_STYLE": {"fill": false, "fillColor": "#020202", "fillOpacity": 0.3}, "MIN_ZOOM": 1, "SECOND_MAP": {"attribution": "\u0026copy; Esri Satellite", "tileName": "EsriSat", "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"}, "STEP": 1, "ZOOM": 6}, "MULTILINGUAL": false, "NB_DAY_LAST_OBS": "7 day", "NB_LAST_OBS": 100, "NOM_APPLICATION": "Observatoire National des Mammif\u00e8res", "ORGANISM_MODULE": false, "PATRIMONIALITE": {"config": {"oui": {"icon": "custom/images/logo_patrimonial.png", "text": "Ce taxon est patrimonial"}}, "label": "Patrimonial"}, "PROTECTION": false, "RANG_STAT": [{"phylum": ["Arthropoda", "Mollusca"]}, {"phylum": ["Chordata"]}, {"regne": ["Plantae"]}], "RANG_STAT_FR": ["Faune invert\u00e9br\u00e9e", "Faune vert\u00e9br\u00e9e", "Flore"], "REDIMENSIONNEMENT_IMAGE": false, "REMOTE_MEDIAS_PATH": "api/media/taxhub/", "REMOTE_MEDIAS_URL": "https://observatoire-mammiferes.fr/geonature/", "SPLIT_NOM_VERN": false, "STATIC_PAGES": {"partenaires": {"order": 0, "picto": "fa-handshake", "template": "static/custom/templates/partenaires.html", "title": "Partenaires"}, "presentation": {"order": 0, "picto": "fa-question-circle", "template": "static/custom/templates/presentation.html", "title": "Pr\u00e9sentation de l\u0027observatoire"}, "ressources": {"order": 0, "picto": "fa-book", "title": "Centre de ressources SFEPM", "url": "https://ressources.sfepm.org/"}}, "STRUCTURE": "SFEPM", "TAXHUB_URL": null, "TEMPLATES_AUTO_RELOAD": false, "TEXT_LAST_OBS": "Les observations des agents ces 7 derniers jours |", "URL_APPLICATION": "", "ZOOM_LEVEL_POINT": 11};  </script>
+    <!-- main JS -->
+    <script src="/static/main.js"></script>
+    <!-- Bootstrap -->
+    <!-- Jquery -->
+   <!-- highcharts , pour graphique camembert sources -->
+   <script src="https://code.highcharts.com/highcharts.js"></script>
+   <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+   
+    <script>
+        
+    </script>
+    
+    
+    <script type="text/javascript">
+        var configuration = {"AFFICHAGE_DERNIERES_OBS": false, "AFFICHAGE_EN_CE_MOMENT": false, "AFFICHAGE_FOOTER": true, "AFFICHAGE_INTRODUCTION": true, "AFFICHAGE_LOGOS_HOME": false, "AFFICHAGE_MAILLE": true, "AFFICHAGE_NOUVELLES_ESPECES": false, "AFFICHAGE_RANG_STAT": false, "AFFICHAGE_RECHERCHE_AVANCEE": false, "AFFICHAGE_STAT_GLOBALES": true, "ATTR_AUDIO": 5, "ATTR_CHOROLOGIE": 103, "ATTR_COMMENTAIRE": 101, "ATTR_DAILYMOTION": 8, "ATTR_DESC": 100, "ATTR_LIEN": 3, "ATTR_MAIN_PHOTO": 1, "ATTR_MILIEU": 102, "ATTR_OTHER_PHOTO": 2, "ATTR_PDF": 4, "ATTR_VIDEO_HEBERGEE": 6, "ATTR_VIMEO": 9, "ATTR_YOUTUBE": 7, "AVAILABLE_LANGUAGES": {"en": {"flag_icon": "flag-icon-gb", "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "name": "English"}, "fr": {"flag_icon": "flag-icon-fr", "months": ["Janvier", "F\u00e9vrier", "Mars", "Avril", "Mai", "Juin", "Juillet", "Ao\u00fbt", "Septembre", "Octobre", "Novembre", "Decembre"], "name": "Fran\u00e7ais"}, "it": {"flag_icon": "flag-icon-it", "months": ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"], "name": "Italiano"}}, "CUSTOM_LOGO_LINK": "", "DEFAULT_LANGUAGE": "fr", "DISPLAY_OBSERVERS": false, "DISPLAY_PATRIMONIALITE": false, "GLOSSAIRE": false, "ID_GOOGLE_ANALYTICS": "G-JT98KPRLHV", "IGNAPIKEY": "", "INTERACTIVE_MAP_LIST": true, "LIMIT_CLUSTER_POINT": 1000, "LIMIT_FICHE_LISTE_HIERARCHY": 28, "LIMIT_RANG_TAXONOMIQUE_HIERARCHIE": 13, "MAP": {"BORDERS_COLOR": "#999999", "BORDERS_WEIGHT": 0, "ENABLE_SCALE": true, "ENABLE_SLIDER": true, "FIRST_MAP": {"attribution": "\u0026copy; OpenStreetMap", "tileName": "OpenStreetMap", "url": "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png"}, "LAT_LONG": [46.8, 2.55], "MASK_STYLE": {"fill": false, "fillColor": "#020202", "fillOpacity": 0.3}, "MIN_ZOOM": 1, "SECOND_MAP": {"attribution": "\u0026copy; Esri Satellite", "tileName": "EsriSat", "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"}, "STEP": 1, "ZOOM": 6}, "MULTILINGUAL": false, "NB_DAY_LAST_OBS": "7 day", "NB_LAST_OBS": 100, "NOM_APPLICATION": "Observatoire National des Mammif\u00e8res", "ORGANISM_MODULE": false, "PATRIMONIALITE": {"config": {"oui": {"icon": "custom/images/logo_patrimonial.png", "text": "Ce taxon est patrimonial"}}, "label": "Patrimonial"}, "PROTECTION": false, "RANG_STAT": [{"phylum": ["Arthropoda", "Mollusca"]}, {"phylum": ["Chordata"]}, {"regne": ["Plantae"]}], "RANG_STAT_FR": ["Faune invert\u00e9br\u00e9e", "Faune vert\u00e9br\u00e9e", "Flore"], "REDIMENSIONNEMENT_IMAGE": false, "REMOTE_MEDIAS_PATH": "api/media/taxhub/", "REMOTE_MEDIAS_URL": "https://observatoire-mammiferes.fr/geonature/", "SPLIT_NOM_VERN": false, "STATIC_PAGES": {"partenaires": {"order": 0, "picto": "fa-handshake", "template": "static/custom/templates/partenaires.html", "title": "Partenaires"}, "presentation": {"order": 0, "picto": "fa-question-circle", "template": "static/custom/templates/presentation.html", "title": "Pr\u00e9sentation de l\u0027observatoire"}, "ressources": {"order": 0, "picto": "fa-book", "title": "Centre de ressources SFEPM", "url": "https://ressources.sfepm.org/"}}, "STRUCTURE": "SFEPM", "TAXHUB_URL": null, "TEMPLATES_AUTO_RELOAD": false, "TEXT_LAST_OBS": "Les observations des agents ces 7 derniers jours |", "URL_APPLICATION": "", "ZOOM_LEVEL_POINT": 11};
+        var observations = [{"cd_ref": 60981, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Sanglier | \u003ci\u003eSus scrofa\u003c/i\u003e"}, {"cd_ref": 61510, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Mulot sylvestre | \u003ci\u003eApodemus sylvaticus\u003c/i\u003e"}, {"cd_ref": 60506, "geojson_maille": {"coordinates": [[[[6.735468476, 45.807883287], [6.741567431, 45.897831551], [6.870383883, 45.893492873], [6.864075611, 45.803551686], [6.735468476, 45.807883287]]]], "type": "MultiPolygon"}, "id_maille": 659368, "taxon": "Vesp\u00e8re de Savi | \u003ci\u003eHypsugo savii\u003c/i\u003e"}, {"cd_ref": 60686, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Hermine | \u003ci\u003eMustela erminea\u003c/i\u003e"}, {"cd_ref": 61119, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Chamois des Alpes | \u003ci\u003eRupicapra rupicapra\u003c/i\u003e"}, {"cd_ref": 60636, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Blaireau europ\u00e9en, Blaireau | \u003ci\u003eMeles meles\u003c/i\u003e"}, {"cd_ref": 61121, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Chamois | \u003ci\u003eRupicapra rupicapra rupicapra\u003c/i\u003e"}, {"cd_ref": 60461, "geojson_maille": {"coordinates": [[[[6.735468476, 45.807883287], [6.741567431, 45.897831551], [6.870383883, 45.893492873], [6.864075611, 45.803551686], [6.735468476, 45.807883287]]]], "type": "MultiPolygon"}, "id_maille": 659368, "taxon": "Noctule de Leisler | \u003ci\u003eNyctalus leisleri\u003c/i\u003e"}, {"cd_ref": 61290, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Campagnol rouss\u00e2tre | \u003ci\u003eClethrionomys glareolus\u003c/i\u003e"}, {"cd_ref": 61153, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "\u00c9cureuil roux | \u003ci\u003eSciurus vulgaris\u003c/i\u003e"}, {"cd_ref": 61002, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "\u003ci\u003eCervus elaphus elaphus\u003c/i\u003e"}, {"cd_ref": 60612, "geojson_maille": {"coordinates": [[[[6.735468476, 45.807883287], [6.741567431, 45.897831551], [6.870383883, 45.893492873], [6.864075611, 45.803551686], [6.735468476, 45.807883287]]]], "type": "MultiPolygon"}, "id_maille": 659368, "taxon": "Lynx bor\u00e9al | \u003ci\u003eLynx lynx\u003c/i\u003e"}, {"cd_ref": 61636, "geojson_maille": {"coordinates": [[[[6.735468476, 45.807883287], [6.741567431, 45.897831551], [6.870383883, 45.893492873], [6.864075611, 45.803551686], [6.735468476, 45.807883287]]]], "type": "MultiPolygon"}, "id_maille": 659368, "taxon": "Muscardin | \u003ci\u003eMuscardinus avellanarius\u003c/i\u003e"}, {"cd_ref": 61699, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Li\u00e8vre variable | \u003ci\u003eLepus timidus\u003c/i\u003e"}, {"cd_ref": 60123, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Crossope de Miller, Musaraigne de Miller | \u003ci\u003eNeomys milleri\u003c/i\u003e"}, {"cd_ref": 61098, "geojson_maille": {"coordinates": [[[[6.735468476, 45.807883287], [6.741567431, 45.897831551], [6.870383883, 45.893492873], [6.864075611, 45.803551686], [6.735468476, 45.807883287]]]], "type": "MultiPolygon"}, "id_maille": 659368, "taxon": "Bouquetin des Alpes, Bouquetin | \u003ci\u003eCapra ibex\u003c/i\u003e"}, {"cd_ref": 61000, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Cerf \u00e9laphe | \u003ci\u003eCervus elaphus\u003c/i\u003e"}, {"cd_ref": 61057, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Chevreuil europ\u00e9en, Chevreuil, Brocard (m\u00e2le), Chevrette (femelle) | \u003ci\u003eCapreolus capreolus\u003c/i\u003e"}, {"cd_ref": 60716, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Belette d\u0027Europe, Belette | \u003ci\u003eMustela nivalis\u003c/i\u003e"}, {"cd_ref": 61143, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Marmotte des Alpes, Marmotte | \u003ci\u003eMarmota marmota\u003c/i\u003e"}, {"cd_ref": 60585, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Renard roux, Renard, Goupil | \u003ci\u003eVulpes vulpes\u003c/i\u003e"}, {"cd_ref": 60490, "geojson_maille": {"coordinates": [[[[6.735468476, 45.807883287], [6.741567431, 45.897831551], [6.870383883, 45.893492873], [6.864075611, 45.803551686], [6.735468476, 45.807883287]]]], "type": "MultiPolygon"}, "id_maille": 659368, "taxon": "Pipistrelle de Nathusius | \u003ci\u003ePipistrellus nathusii\u003c/i\u003e"}, {"cd_ref": 61098, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Bouquetin des Alpes, Bouquetin | \u003ci\u003eCapra ibex\u003c/i\u003e"}, {"cd_ref": 60479, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Pipistrelle commune | \u003ci\u003ePipistrellus pipistrellus\u003c/i\u003e"}, {"cd_ref": 60658, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Martre des pins, Martre | \u003ci\u003eMartes martes\u003c/i\u003e"}, {"cd_ref": 60822, "geojson_maille": {"coordinates": [[[[6.741567431, 45.897831551], [6.747686319, 45.98777958], [6.87671277, 45.983433814], [6.870383883, 45.893492873], [6.741567431, 45.897831551]]]], "type": "MultiPolygon"}, "id_maille": 659369, "taxon": "Raton laveur | \u003ci\u003eProcyon lotor\u003c/i\u003e"}];
+        var areaInfos = {"areaCode": "74143", "areaGeoJson": {"coordinates": [[[[6.818176991, 45.940949482], [6.820904108, 45.937884973], [6.821989231, 45.935945135], [6.822419992, 45.935635769], [6.822469485, 45.935492553], [6.823026321, 45.934970664], [6.823641274, 45.934802018], [6.824086461, 45.934254148], [6.82374527, 45.933229805], [6.824639242, 45.931944614], [6.824843896, 45.93189622], [6.824904584, 45.931579526], [6.824835628, 45.931461051], [6.825052695, 45.931275201], [6.825088041, 45.930668164], [6.825643872, 45.929891155], [6.825926721, 45.929648083], [6.827050482, 45.92213529], [6.826440129, 45.921642967], [6.825120687, 45.92118906], [6.824979485, 45.919751357], [6.8243785, 45.919356075], [6.823726465, 45.919062589], [6.822298307, 45.919237103], [6.821116343, 45.919720622], [6.82074016, 45.919679244], [6.820546633, 45.919868799], [6.819874006, 45.919911362], [6.818917253, 45.919861646], [6.817492886, 45.919606834], [6.816624706, 45.919679422], [6.815285045, 45.919658829], [6.813720513, 45.919506067], [6.818284024, 45.91413838], [6.818967448, 45.913879989], [6.819318483, 45.913913206], [6.819781615, 45.913663155], [6.820270825, 45.912932596], [6.820505652, 45.912873271], [6.821022296, 45.912426671], [6.821107304, 45.912181281], [6.821827928, 45.911286924], [6.822306986, 45.910261892], [6.822785176, 45.909708397], [6.823430243, 45.908638076], [6.824377314, 45.907695469], [6.827251693, 45.90553362], [6.827637891, 45.905032802], [6.827950125, 45.904415482], [6.829846118, 45.903397405], [6.829484756, 45.902787579], [6.829019908, 45.902416564], [6.827811356, 45.90178675], [6.826883861, 45.90075974], [6.826484082, 45.900637143], [6.826405856, 45.900143037], [6.826137996, 45.899688709], [6.826583954, 45.89887754], [6.827453487, 45.898160209], [6.829881733, 45.896573247], [6.83059057, 45.895978537], [6.831285804, 45.89513275], [6.831808268, 45.894959066], [6.832060751, 45.894505136], [6.832965016, 45.893899274], [6.833312907, 45.893517835], [6.833890513, 45.893357596], [6.834829716, 45.89258645], [6.835460762, 45.892229652], [6.835746763, 45.891738513], [6.837818283, 45.890431235], [6.839210477, 45.888176925], [6.839602128, 45.887127725], [6.855463421, 45.871428628], [6.844006258, 45.84642489], [6.843463993, 45.842587382], [6.830708908, 45.855082789], [6.80599828, 45.861974927], [6.79705838, 45.874954139], [6.782173695, 45.875488658], [6.778185211, 45.878044526], [6.775648255, 45.880785233], [6.765883268, 45.880517969], [6.763862903, 45.880721429], [6.761906096, 45.882120849], [6.761618324, 45.883407878], [6.759143578, 45.885675518], [6.758536949, 45.885885018], [6.756971802, 45.888375665], [6.751338846, 45.899403481], [6.748580303, 45.903342653], [6.749748466, 45.904018798], [6.750164393, 45.905291451], [6.7493621, 45.905513696], [6.743301734, 45.907963832], [6.742669797, 45.910142962], [6.746562442, 45.913487512], [6.748268093, 45.91380329], [6.754621968, 45.917073161], [6.754540033, 45.918504778], [6.753877883, 45.919269613], [6.754140984, 45.920154274], [6.754109855, 45.920398716], [6.754645708, 45.921115653], [6.755531588, 45.921566734], [6.755626095, 45.921778155], [6.756389987, 45.922144934], [6.757124429, 45.922818301], [6.758320931, 45.924507636], [6.758051745, 45.924841129], [6.75735495, 45.925022953], [6.757453949, 45.925337897], [6.756505379, 45.925635364], [6.755754488, 45.926103853], [6.756246829, 45.927374858], [6.756778786, 45.928336227], [6.757471452, 45.92828256], [6.757982249, 45.928157402], [6.764439968, 45.927829898], [6.765847174, 45.92766494], [6.766218596, 45.92741006], [6.766680476, 45.92745778], [6.767325304, 45.927724783], [6.767450483, 45.92787387], [6.767445962, 45.92865744], [6.767159996, 45.929009545], [6.767102163, 45.929278322], [6.767434439, 45.930075012], [6.767877431, 45.930412745], [6.768885797, 45.930648694], [6.769154084, 45.930868737], [6.769327125, 45.931169485], [6.769451444, 45.932928714], [6.770248901, 45.933234789], [6.771050802, 45.933360406], [6.771298418, 45.933561301], [6.771499129, 45.933963898], [6.771959388, 45.934156797], [6.772319106, 45.934145699], [6.772636247, 45.934003497], [6.773197415, 45.933934289], [6.774122027, 45.933606832], [6.775049557, 45.93360472], [6.775237053, 45.933493884], [6.775280647, 45.93314985], [6.775760539, 45.932743467], [6.776125384, 45.93267539], [6.776649952, 45.932788592], [6.777319238, 45.932657152], [6.777757197, 45.932280109], [6.778269967, 45.932202575], [6.778267901, 45.932097165], [6.778779071, 45.93248577], [6.780315052, 45.932708495], [6.781273764, 45.933160559], [6.782488072, 45.93355268], [6.783746778, 45.93368817], [6.784190939, 45.933514638], [6.784576803, 45.933508036], [6.78546323, 45.933678504], [6.7858935, 45.934073393], [6.787272596, 45.934305786], [6.788376658, 45.934258887], [6.788830181, 45.934371709], [6.789865195, 45.934447914], [6.790443458, 45.934251832], [6.790596881, 45.934284554], [6.790831902, 45.934545332], [6.791545544, 45.93498299], [6.79178558, 45.93529769], [6.7919249, 45.935350716], [6.792898694, 45.935269376], [6.794421064, 45.93549868], [6.795244501, 45.935391713], [6.795766033, 45.935459854], [6.796266758, 45.935357399], [6.797065814, 45.935327867], [6.797401393, 45.935378804], [6.797886828, 45.935691562], [6.799273539, 45.935808159], [6.799851852, 45.936099758], [6.799819357, 45.936153139], [6.800313071, 45.936585513], [6.801311653, 45.936937809], [6.801826355, 45.937262189], [6.801991689, 45.937504553], [6.801813842, 45.938110055], [6.80240308, 45.938727631], [6.80564165, 45.939163224], [6.807171467, 45.939777971], [6.80840933, 45.94005724], [6.808919275, 45.940274467], [6.81052148, 45.940571194], [6.812615834, 45.940808935], [6.813170111, 45.941068825], [6.813756674, 45.941197801], [6.816612227, 45.940522677], [6.818176991, 45.940949482]]]], "type": "MultiPolygon"}, "areaName": "Les Houches (74)"};
+        var sheetType = "commune";
+        var communeArea = false;
+        if (sheetType === 'commune') {
+            var communeArea = true;
+        }
+        ;
+        var url_limit_territory = "/static/custom/territoire.json";
+    </script>
+    <script src="/static/custom/maps-custom.js"></script>
+    <script src="/static/listeEspeces.js"></script>
+    <script src="/static/mapGenerator.js"></script>
+    <script src="/static/mapAreas.js"></script>
+    <script src="/static/main.js"></script>
+
+
+
+</html>

@@ -1,0 +1,169 @@
+{
+  "pages_collectees": 40,
+  "pages_reussies": 40,
+  "taille_Mo": 45.6,
+  "lignes_extraites": 22160,
+  "lignes_finales": 22097,
+  "doublons": 63,
+  "pct_nom_francais_manquant": 35.3,
+  "especes_distinctes": 6759,
+  "observations_atlas": 369201,
+  "rho_habitants_touristes": [
+    -0.74,
+    0.037
+  ],
+  "lits_par_habitant": {
+    "Vallorcine": 5.5,
+    "Les Contamines-Montjoie": 14.8,
+    "Chamonix-Mont-Blanc": 7.0,
+    "Les Houches": 4.6,
+    "Servoz": 1.1,
+    "Saint-Gervais-les-Bains": 5.8,
+    "Passy": 0.5,
+    "Sallanches": 0.4
+  },
+  "part_residences_secondaires_lits_total": 87.0,
+  "part_campings_lits_passy": 26.0,
+  "lits_total": 142773,
+  "population_totale": 48881,
+  "rho_nb_especes_nb_observateurs": [
+    0.83,
+    0.01
+  ],
+  "rho_nb_especes_densite_hab_km2": [
+    -0.29,
+    0.493
+  ],
+  "rho_nb_especes_lits_par_habitant": [
+    0.33,
+    0.42
+  ],
+  "rho_nb_observations_nb_observateurs": [
+    0.83,
+    0.01
+  ],
+  "rho_nb_observations_densite_hab_km2": [
+    -0.14,
+    0.736
+  ],
+  "rho_nb_observations_lits_par_habitant": [
+    0.05,
+    0.911
+  ],
+  "montagne_sur_100": {
+    "Vallorcine": 16.9,
+    "Les Contamines-Montjoie": 20.2,
+    "Chamonix-Mont-Blanc": 10.0,
+    "Les Houches": 9.4,
+    "Servoz": 4.4,
+    "Saint-Gervais-les-Bains": 8.8,
+    "Passy": 7.6,
+    "Sallanches": 5.5
+  },
+  "villages_sur_100": {
+    "Vallorcine": 2.9,
+    "Les Contamines-Montjoie": 5.1,
+    "Chamonix-Mont-Blanc": 12.3,
+    "Les Houches": 3.2,
+    "Servoz": 13.0,
+    "Saint-Gervais-les-Bains": 5.4,
+    "Passy": 9.0,
+    "Sallanches": 10.6
+  },
+  "rho_montagne_densite": [
+    -0.83,
+    0.01
+  ],
+  "rho_montagne_lits": [
+    0.81,
+    0.015
+  ],
+  "rho_villages_densite": [
+    0.5,
+    0.207
+  ],
+  "rho_villages_lits": [
+    -0.29,
+    0.493
+  ],
+  "envahissantes_sur_1000": {
+    "Vallorcine": 0.2,
+    "Les Contamines-Montjoie": 0.3,
+    "Chamonix-Mont-Blanc": 0.6,
+    "Les Houches": 5.5,
+    "Servoz": 1.8,
+    "Saint-Gervais-les-Bains": 1.0,
+    "Passy": 2.1,
+    "Sallanches": 3.0
+  },
+  "nb_especes_envahissantes": {
+    "Vallorcine": 2,
+    "Les Contamines-Montjoie": 4,
+    "Chamonix-Mont-Blanc": 9,
+    "Les Houches": 9,
+    "Servoz": 6,
+    "Saint-Gervais-les-Bains": 6,
+    "Passy": 13,
+    "Sallanches": 6
+  },
+  "pietinees_sur_100": {
+    "Vallorcine": 0.9,
+    "Les Contamines-Montjoie": 0.5,
+    "Chamonix-Mont-Blanc": 0.4,
+    "Les Houches": 0.8,
+    "Servoz": 0.7,
+    "Saint-Gervais-les-Bains": 1.0,
+    "Passy": 0.6,
+    "Sallanches": 2.0
+  },
+  "plantes_montagne_sur_100": {
+    "Vallorcine": 2.4,
+    "Les Contamines-Montjoie": 3.1,
+    "Chamonix-Mont-Blanc": 3.6,
+    "Les Houches": 1.2,
+    "Servoz": 1.0,
+    "Saint-Gervais-les-Bains": 2.0,
+    "Passy": 2.3,
+    "Sallanches": 0.7
+  },
+  "envahissantes_trouvees": 16,
+  "rho_envahissantes_densite": [
+    0.74,
+    0.037
+  ],
+  "rho_envahissantes_lits": [
+    -0.71,
+    0.047
+  ],
+  "rho_pietinees_densite": [
+    0.43,
+    0.289
+  ],
+  "rho_pietinees_lits": [
+    -0.5,
+    0.207
+  ],
+  "rho_plantes_montagne_densite": [
+    -0.69,
+    0.058
+  ],
+  "rho_plantes_montagne_lits": [
+    0.79,
+    0.021
+  ],
+  "cases_vides_grande_faune": 14,
+  "cases_vides_flore": 20,
+  "edelweiss_observations": 5,
+  "sabot_venus_observations": 3,
+  "meleze_chamonix_contamines": [
+    1647,
+    4
+  ],
+  "mam_atlas": 299,
+  "mam_onm": 320,
+  "mam_jointure": 381,
+  "mam_deux_sources": 238,
+  "mam_atlas_seul": 61,
+  "mam_onm_seul": 82,
+  "mam_pct_accord": 62.5
+}
