@@ -1,0 +1,62 @@
+name: rafraichissement des donnees
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # chaque lundi à 05:17 UTC : une collecte par semaine, par politesse envers les sites
+  workflow_dispatch:        # bouton « Run workflow » sur GitHub
+
+# Le workflow commite les tables rafraîchies : il doit pouvoir écrire dans le dépôt.
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Installer Python et le projet, exactement comme dans uv.lock
+        run: uv sync --locked
+
+      - name: Collecter les trois sources et recalculer les indicateurs
+        run: uv run python -m biodiv_mont_blanc.pipeline --source web
+
+      - name: Surveiller les données (échoue si elles sont périmées ou incomplètes)
+        if: always()
+        run: uv run python -m biodiv_mont_blanc.monitoring --check
+
+      - name: Garder la page Evidently complète 14 jours
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: monitoring-report
+          path: reports/monitoring.html
+          retention-days: 14
+
+      - name: Garder le journal de collecte 14 jours
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: journal-collecte
+          path: data/raw/*/journal_collecte.csv
+          retention-days: 14
+
+      - name: Commiter les tables et le résumé du monitoring, s'ils ont changé
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/communes.parquet data/processed/especes.parquet \
+                  data/processed/historique_kpis.parquet data/processed/collecte.json \
+                  reports/monitoring.json
+          if git diff --cached --quiet; then
+            echo "Pas de nouvelles données."
+          else
+            git commit -m "Rafraîchissement des données $(date -u +%F)"
+            git push
+          fi
