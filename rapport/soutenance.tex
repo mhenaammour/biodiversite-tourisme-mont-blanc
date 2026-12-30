@@ -1,0 +1,293 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\definecolor{bleu}{HTML}{0E7C86}
+\definecolor{nuit}{HTML}{12303A}
+\definecolor{clair}{HTML}{EEF4F5}
+\definecolor{orange}{HTML}{F2A33A}
+\definecolor{rouge}{HTML}{C8553D}
+\definecolor{gris}{HTML}{56666E}
+
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=nuit,bg=white}
+\setbeamercolor{normal text}{fg=nuit}
+\setbeamercolor{structure}{fg=bleu}
+\setbeamercolor{alerted text}{fg=rouge}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{itemize item}{\color{bleu}\rule[0.25ex]{0.5em}{0.5em}}
+\setbeamertemplate{itemize subitem}{\color{gris}--}
+\setbeamertemplate{frametitle}{\vspace{0.5em}\insertframetitle\par\vspace{-0.3em}
+  {\color{bleu}\rule{2.2cm}{1.4pt}}}
+\setbeamertemplate{footline}{\hfill{\scriptsize\color{gris}
+  Processus Data \textbullet{} Groupe 11 \textbullet{} \insertframenumber/\inserttotalframenumber}
+  \hspace{1em}\vspace{0.6em}}
+
+\newcommand{\etiquette}[1]{{\scriptsize\color{gris}\ttfamily #1}}
+
+\title{Biodiversité et tourisme autour du Mont-Blanc}
+\author{Mhena Ammour}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace{1.2cm}
+  {\color{bleu}\rule{3cm}{2pt}}\par\vspace{0.6em}
+  {\huge\bfseries\color{nuit} Biodiversité et tourisme\\[2pt] autour du Mont-Blanc\par}
+  \vspace{0.6em}
+  {\large\color{gris} Du notebook d'analyse au produit de données rafraîchi chaque semaine\par}
+  \vspace{1.6cm}
+  {\normalsize Mhena Ammour \textbullet{} groupe 11 (projet réalisé seul)\par}
+  {\small\color{gris} M2 SID, Aix-Marseille Université \textbullet{} UE Processus Data
+  \textbullet{} 4 janvier 2027\par}
+  \vspace{0.8em}
+  {\scriptsize\ttfamily github.com/mhenaammour/biodiversite-tourisme-mont-blanc\\
+  biodiversite-tourisme-mont-blanc.streamlit.app\par}
+\end{frame}
+
+\begin{frame}{Le problème}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \textbf{Question} : les communes les plus peuplées ou les plus touristiques ont-elles une
+      autre nature ?
+      \vspace{0.6em}
+      \begin{itemize}
+        \item 8 communes de la haute vallée de l'Arve
+        \item 3 sources publiques : atlas Biodiv'AURA et Observatoire des mammifères (pages
+          HTML), INSEE (API Melodi)
+        \item \textbf{Avant} : un notebook lancé une fois, sur la collecte du 11/11/2026
+        \item \textbf{Mais} : les sites reçoivent des observations chaque semaine
+      \end{itemize}
+      \vspace{0.4em}
+      \textbf{Objectif} : 9 indicateurs définis et testés, recalculés chaque semaine, et un
+      tableau de bord public qui dit aussi si les données sont fiables.
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \includegraphics[width=\linewidth]{fig_carte.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Architecture}
+  \vspace{-0.4em}\centering
+  \begin{tikzpicture}[
+    font=\footnotesize, >={Stealth[length=5pt]}, node distance=6mm and 3mm,
+    etape/.style={draw=bleu, fill=clair, rounded corners=2pt, align=center, minimum height=12mm,
+                  text width=18.6mm, inner sep=2pt},
+    sortie/.style={etape, draw=nuit, fill=white},
+    ctrl/.style={etape, draw=rouge, fill=rouge!8}]
+    \node[etape] (src) {\textbf{3 sources}\\HTML + JSON};
+    \node[etape, right=of src] (ing) {\textbf{Collecte}\\robots.txt, délai,\\pause 2,5 s};
+    \node[etape, right=of ing] (ext) {\textbf{Extraction}\\BeautifulSoup};
+    \node[ctrl, right=of ext] (vb) {\textbf{Contrôle brut}\\pandera, aucune\\source vide};
+    \node[etape, right=of vb] (tr) {\textbf{Nettoyage}\\doublons, jointure\\code INSEE};
+    \node[ctrl, right=of tr] (kp) {\textbf{Indicateurs}\\9 KPI +\\contrôle final};
+    \node[etape, above=5mm of ing, text width=32mm] (fig) {\textbf{Copie figée}\\data/frozen/2026-11-11};
+    \node[sortie, below=8mm of kp] (pq) {\textbf{Parquet}\\+ historique};
+    \node[sortie, left=of pq] (mon) {\textbf{Monitoring}\\fraîcheur,\\complétude, dérive};
+    \node[sortie, left=of mon] (app) {\textbf{Streamlit}\\6 onglets};
+    \node[sortie, left=of app] (api) {\textbf{API FastAPI}\\JSON};
+    \draw[->] (src) -- (ing); \draw[->] (ing) -- (ext); \draw[->] (ext) -- (vb);
+    \draw[->] (vb) -- (tr); \draw[->] (tr) -- (kp); \draw[->] (kp) -- (pq);
+    \draw[->] (fig.east) -| node[pos=0.75, right, font=\scriptsize]{sans internet} (ext.north);
+    \draw[->] (pq) -- (mon); \draw[->] (mon) -- (app); \draw[->] (app) -- (api);
+    \node[font=\scriptsize\itshape, text=gray, left=3mm of api, align=right]
+         {un contrôle échoue :\\code de sortie 1,\\rien n'est écrit};
+    \begin{scope}[on background layer]
+      \node[draw=orange, dashed, rounded corners=4pt, inner sep=6pt, fit=(src)(kp)(pq)(fig),
+            label={[font=\scriptsize\bfseries, text=orange!70!black, anchor=south east]north east:
+            GitHub Actions : refresh.yml chaque lundi \textbullet{} tests.yml à chaque push}] {};
+    \end{scope}
+  \end{tikzpicture}
+  \vspace{0.5em}
+
+  {\small Une commande : \texttt{uv run python -m biodiv\_mont\_blanc.pipeline -{}-source frozen|web}}
+\end{frame}
+
+\begin{frame}{Les trois critères du cours}
+  \small
+  \begin{tabular}{@{}p{0.18\textwidth}p{0.76\textwidth}@{}}
+    \toprule
+    \textbf{Reproductible} & \texttt{uv.lock} et Python 3.12 \textbullet{} copie figée de 40
+      fichiers (45,6 Mo compressés en 2,4 Mo) \textbullet{} \texttt{uv sync -{}-locked} vérifié
+      depuis un clone propre, dans un dossier avec espaces et accents \\[0.4em]
+    \textbf{Automatique} & \texttt{tests.yml} : ruff + 52 tests à chaque push et pull request
+      \textbullet{} \texttt{refresh.yml} : chaque lundi 5\,h\,17 UTC, collecte, monitoring,
+      commit par \texttt{github-actions[bot]} seulement si les tables changent \\[0.4em]
+    \textbf{Observable} & monitoring bloquant (fraîcheur, complétude, page entière, compteurs
+      cumulés) \textbullet{} dérive signalée (Evidently) \textbullet{} run rouge, courriel, badge,
+      bandeau rouge dans l'application \\
+    \bottomrule
+  \end{tabular}
+  \vspace{1em}
+
+  \textbf{Pourquoi chaque semaine et pas chaque jour ?} Deux des trois sources sont des sites
+  scrapés : une collecte par semaine les ménage, et l'atlas ne bouge que de quelques dizaines
+  d'observations par semaine.
+\end{frame}
+
+\begin{frame}{Démo 1 -- l'application}
+  \begin{columns}[c]
+    \begin{column}{0.64\textwidth}
+      \includegraphics[width=\linewidth]{diapo_accueil.png}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \small
+      \begin{itemize}
+        \item bandeau vert ou rouge : date et âge de la collecte
+        \item indicateurs avec définition, unité, période, exclusions
+        \item filtres : communes, source, groupe, période de dernière observation
+        \item nuage de points et $\rho$ de Spearman recalculé
+        \item lit seulement les tables du dépôt : ne collecte jamais pendant qu'on attend
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Démo 2 -- tests et planification}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \etiquette{uv run pytest}
+\begin{semiverbatim}\scriptsize
+tests/test_api.py ...                   [  5%]
+tests/test_app.py ..                    [  9%]
+tests/test_copie_figee.py .             [ 11%]
+tests/test_extract_transform.py ......... [ 28%]
+tests/test_ingest.py .....              [ 38%]
+tests/test_kpis.py ...........          [ 59%]
+tests/test_monitoring.py .......        [ 73%]
+tests/test_pipeline.py ......           [ 84%]
+tests/test_validate.py ........         [100%]
+\textcolor{bleu}{========= 52 passed in 21.99s =========}
+\end{semiverbatim}
+      \small
+      Chaque indicateur testé sur une table dont le résultat se calcule à la main ; collecte
+      simulée sans internet ; copie figée $\to$ mêmes chiffres que le rapport.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \etiquette{.github/workflows/refresh.yml}
+\begin{semiverbatim}\scriptsize
+on:
+  schedule:
+    - cron: "17 5 * * 1"  \textcolor{gris}{# chaque lundi}
+  workflow_dispatch:
+permissions:
+  contents: write
+steps:
+  - uv sync -{}-locked
+  - pipeline -{}-source web
+  - monitoring -{}-check     \textcolor{gris}{# if: always()}
+  - upload-artifact        \textcolor{gris}{# page Evidently}
+  - git commit si changement
+\end{semiverbatim}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Démo 3 -- le monitoring}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\linewidth]{diapo_qualite.png}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \etiquette{uv run python -m biodiv\_mont\_blanc.monitoring -{}-check}
+\begin{semiverbatim}\tiny
+INFO complétude : \{'fichiers_recus': 40,
+  'fichiers_demandes': 40, 'sources_vides': [],
+  'pages_tronquees': [], 'communes': 8, ... 'ok': True\}
+INFO compteurs cumulés : \{... 'ok': True\}
+INFO dérive nb_observations : \{'score': 0.0,
+  'seuil': 0.1, 'derive': False\}
+\textcolor{rouge}{ERROR CONTRÔLE ÉCHOUÉ : données périmées :}
+\textcolor{rouge}{  dernière collecte il y a 49 jours}
+\end{semiverbatim}
+      \small
+      \begin{itemize}
+        \item bloquant : fraîcheur > 8 jours, une source à 0 ligne, page lue à moins de
+          98 \%, observations cumulées en baisse de plus de 10 \%
+        \item signalé : dérive (Wasserstein), indicateur qui bouge de plus de 20 \%
+        \item la panne la plus probable : une page qui répond mais ne liste rien
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ce que disent les indicateurs}
+  \small
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item 142\,773 lits touristiques pour 48\,881 habitants, 87 \% en résidences
+          secondaires ; peuplées et touristiques ne se recouvrent pas ($\rho = -0{,}74$)
+        \item faune de haute montagne : 20 sur 100 aux Contamines, 5,5 à Sallanches ;
+          elle baisse avec la densité ($\rho = -0{,}83$)
+        \item plantes envahissantes : elles suivent les habitants ($\rho = +0{,}74$)
+        \item le nombre d'espèces suit d'abord les naturalistes ($\rho = +0{,}83$)
+      \end{itemize}
+      \vspace{0.3em}
+      {\color{gris}8 communes, données d'observation : un lien n'est pas une cause.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \includegraphics[width=\linewidth]{diapo_emblematiques.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Difficultés rencontrées}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{Le schéma a trouvé de vrais cas}\\
+      11 taxons ont un code négatif (taxons locaux hors référentiel) : le schéma a été corrigé,
+      pas les données.
+      \vspace{0.7em}
+
+      \textbf{Compteur affiché $\neq$ liste}\\
+      L'atlas annonce 5 à 13 taxons de plus qu'il n'en liste : égalité stricte impossible,
+      seuil de 98 \% pour repérer une page tronquée.
+      \vspace{0.7em}
+
+      \textbf{Sites lourds et à ménager}\\
+      Page de 8,9 Mo : délai de 180 s, pause de 2,5 s, robots.txt, compression gzip.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \textbf{Tester sans les sites}\\
+      Sources injoignables depuis certains réseaux : fausses réponses dans les tests, copie
+      figée pour tout rejouer.
+      \vspace{0.7em}
+
+      \textbf{Evidently sur de petites tables}\\
+      Colonnes numériques prises pour des catégories : elles sont déclarées numériques.
+      \vspace{0.7em}
+
+      \textbf{Une année écrite en dur}\\
+      Le recensement 2023 était codé à la main : le code prend le plus récent publié.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Bilan}
+  \begin{itemize}
+    \item Un notebook devenu un paquet testé (52 tests), un pipeline d'une commande, une collecte
+      automatique chaque semaine
+    \item Un tableau de bord public qui montre les indicateurs et la qualité des données
+    \item Une API FastAPI pour qu'un autre outil lise les mêmes indicateurs en JSON
+  \end{itemize}
+  \vspace{0.8em}
+  \textbf{Pour aller plus loin} : prévenir par un canal partagé quand un run est rouge ; suivre
+  l'évolution des indicateurs sur plusieurs mois ; ajouter d'autres communes du massif.
+  \vspace{1.4em}
+
+  \centering
+  {\Large\bfseries\color{bleu} Merci. Questions ?\par}
+  \vspace{0.6em}
+  {\scriptsize\ttfamily github.com/mhenaammour/biodiversite-tourisme-mont-blanc\par}
+\end{frame}
+
+\end{document}

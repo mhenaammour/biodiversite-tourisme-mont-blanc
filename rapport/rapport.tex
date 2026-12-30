@@ -1,0 +1,226 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.7cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{bleu}{HTML}{0E7C86}
+\definecolor{nuit}{HTML}{12303A}
+\definecolor{clair}{HTML}{EEF4F5}
+\definecolor{orange}{HTML}{F2A33A}
+\definecolor{rouge}{HTML}{C8553D}
+
+\titleformat{\section}{\normalsize\bfseries\color{nuit}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{plain}
+
+\hypersetup{pdftitle={Biodiversité et tourisme autour du Mont-Blanc - rapport}, pdfauthor={Mhena Ammour}}
+
+\begin{document}
+
+{\large\bfseries\color{nuit} Biodiversité et tourisme autour du Mont-Blanc\par}
+{\small Un produit de données rafraîchi chaque semaine \textbullet{} UE Processus Data, M2 SID,
+Aix-Marseille Université \textbullet{} Groupe 11 : Mhena Ammour (réalisé seul)\par}
+{\small Dépôt : \url{https://github.com/mhenaammour/biodiversite-tourisme-mont-blanc}\par}
+{\small Application : \url{https://biodiversite-tourisme-mont-blanc.streamlit.app}\par}
+\vspace{2pt}{\color{bleu}\hrule height 0.8pt}
+
+\section{Problème}
+
+Le projet de fouille de données avait comparé, pour 8 communes de la haute vallée de l'Arve
+(Chamonix, Les Houches, Servoz, Vallorcine, Passy, Saint-Gervais, Les Contamines, Sallanches),
+la pression humaine et touristique à la biodiversité observée. C'était une analyse faite une
+seule fois, dans un notebook, sur une collecte du 11 novembre 2026. Or les deux sites
+naturalistes reçoivent de nouvelles observations chaque semaine, et l'INSEE met à jour ses
+séries. L'objectif est d'en faire un produit de données : des indicateurs définis et testés,
+recalculés automatiquement, et un tableau de bord public qui montre aussi si les données sont
+fraîches et complètes. Utilisateurs visés : une commune, un gestionnaire d'espace naturel ou
+toute personne curieuse de la vallée.
+
+Trois sources : l'atlas Biodiv'AURA (une page HTML par commune, toutes les espèces),
+l'Observatoire national des mammifères (une page HTML par commune) et l'API Melodi de
+l'INSEE (population, logements, capacité d'hébergement, en JSON). Une collecte compte 40
+fichiers et pèse 45,6~Mo ; la page de Chamonix fait à elle seule 8,9~Mo.
+
+\section{Pipeline}
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=5pt]}, node distance=5mm and 3.6mm,
+  etape/.style={draw=bleu, fill=clair, rounded corners=2pt, align=center, minimum height=11mm,
+                text width=24mm, inner sep=2pt},
+  sortie/.style={etape, draw=nuit, fill=white},
+  ctrl/.style={etape, draw=rouge, fill=rouge!8}]
+  \node[etape] (src) {\textbf{3 sources}\\atlas et ONM (HTML),\\INSEE (JSON)};
+  \node[etape, right=of src] (ing) {\textbf{Collecte}\\robots.txt, délai\\180 s, pause 2,5 s};
+  \node[etape, right=of ing] (ext) {\textbf{Extraction}\\BeautifulSoup,\\JSON $\to$ tables};
+  \node[ctrl, right=of ext] (vb) {\textbf{Contrôle brut}\\pandera, aucune\\source vide};
+  \node[etape, right=of vb] (tr) {\textbf{Nettoyage}\\63 doublons, jointure\\par code INSEE};
+  \node[ctrl, right=of tr] (kp) {\textbf{Indicateurs}\\9 KPI testés +\\contrôle final};
+  \node[etape, above=4mm of ing, text width=31mm] (fig) {\textbf{Copie figée}\\data/frozen/2026-11-11};
+  \node[sortie, below=6mm of kp] (pq) {\textbf{Parquet}\\data/processed\\+ historique};
+  \node[sortie, left=of pq] (mon) {\textbf{Monitoring}\\fraîcheur, complétude,\\dérive Evidently};
+  \node[sortie, left=of mon] (app) {\textbf{Streamlit}\\6 onglets, bandeau\\de fraîcheur};
+  \node[sortie, left=of app] (api) {\textbf{API FastAPI}\\JSON pour\\d'autres outils};
+  \draw[->] (src) -- (ing); \draw[->] (ing) -- (ext); \draw[->] (ext) -- (vb);
+  \draw[->] (vb) -- (tr); \draw[->] (tr) -- (kp); \draw[->] (kp) -- (pq);
+  \draw[->] (fig.east) -| node[pos=0.75, right, font=\scriptsize]{sans internet} (ext.north);
+  \draw[->] (pq) -- (mon); \draw[->] (mon) -- (app); \draw[->] (app) -- (api);
+  \node[font=\scriptsize\itshape, text=gray, left=4mm of api, align=right]
+       {en cas d'échec :\\code de sortie 1,\\rien n'est écrit};
+  \begin{scope}[on background layer]
+    \node[draw=orange, dashed, rounded corners=4pt, inner sep=5pt,
+          fit=(src)(kp)(pq)(fig), label={[font=\scriptsize\bfseries, text=orange!70!black,
+          anchor=south east]north east:GitHub Actions : refresh.yml chaque lundi, tests.yml à
+          chaque push}] {};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-2pt}
+
+Une seule commande, \texttt{python -m biodiv\_mont\_blanc.pipeline -{}-source frozen|web}, enchaîne
+les étapes et journalise le nombre de lignes à chacune (22\,160 lignes extraites, 22\,097 après
+nettoyage). Le code est un paquet \texttt{src/biodiv\_mont\_blanc} : une fonction par source,
+par étape de nettoyage et par indicateur ; les réglages (communes, adresses, pause, seuils) sont
+dans \texttt{config.toml}. Si un contrôle échoue, le pipeline s'arrête avec le code 1 et
+n'écrit rien : les tables gardent leur dernière version valide. L'ajout à l'historique est
+idempotent (clé date de collecte + commune) : relancer la même collecte ne crée aucun doublon.
+
+\section{Automatisation et reproductibilité}
+
+\begin{itemize}
+  \item \textbf{Environnement figé} : uv, Python 3.12, \texttt{uv.lock} ; \texttt{uv sync -{}-locked}
+    puis l'application démarre, vérifié depuis un clone propre placé dans un dossier avec espaces
+    et accents. La copie figée (40 fichiers, compressés de 45,6 à 2,4~Mo) reconstruit tout sans
+    internet.
+  \item \textbf{Tests} : 52 tests \texttt{pytest} sur des pages et des tables écrites à la main
+    (chaque indicateur a un résultat calculable à la main), collecte simulée (robots.txt, site en
+    panne, délai), pipeline hors ligne et relancé deux fois, arrêt sur données invalides, API et
+    démarrage de l'application ; un test reconstruit la copie figée et retrouve les chiffres
+    publiés. \texttt{ruff check} et \texttt{ruff format} sans erreur.
+  \item \textbf{GitHub Actions} : \texttt{tests.yml} à chaque push et pull request ;
+    \texttt{refresh.yml} chaque lundi à 5\,h\,17 UTC et à la demande : collecte web, monitoring
+    \texttt{-{}-check}, artefacts (page Evidently, journal de collecte, 14 jours), puis commit des
+    tables par \texttt{github-actions[bot]} seulement si elles ont changé. Une collecte par
+    semaine et non par jour, par politesse envers deux sites scrapés. Aucun secret : l'API
+    Melodi est ouverte.
+\end{itemize}
+
+\section{Résultats (collecte du 11/11/2026)}
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Commune & Hab. & Lits & Rés. & Faune & Faune & Plantes & Plantes & Accord \\
+(de la moins à la plus dense) & /km² & /hab. & sec. \% & mont. & villages & envahiss. & mont. & mam. \% \\
+ & & & & /100 & /100 & /1\,000 & /100 & \\
+\midrule
+Vallorcine & 10,2 & 5,5 & 60 & 16,9 & 2,9 & 0,2 & 2,4 & 70 \\
+Les Contamines-Montjoie & 25,5 & 14,8 & 82 & 20,2 & 5,1 & 0,3 & 3,1 & 44 \\
+Chamonix-Mont-Blanc & 74,7 & 7,0 & 69 & 10,0 & 12,3 & 0,6 & 3,6 & 70 \\
+Les Houches & 81,6 & 4,6 & 62 & 9,4 & 3,2 & 5,5 & 1,2 & 66 \\
+Servoz & 86,8 & 1,1 & 31 & 4,4 & 13,0 & 1,8 & 1,0 & 48 \\
+Saint-Gervais-les-Bains & 90,4 & 5,8 & 68 & 8,8 & 5,4 & 1,0 & 2,0 & 57 \\
+Passy & 135,6 & 0,5 & 12 & 7,6 & 9,0 & 2,1 & 2,3 & 67 \\
+Sallanches & 262,9 & 0,4 & 12 & 5,5 & 10,6 & 3,0 & 0,7 & 71 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-3pt}
+{\footnotesize Faune : sur 100 observations d'oiseaux et de mammifères de l'atlas. Plantes : sur
+100 (ou 1\,000) observations de plantes vasculaires. Lits touristiques : 2 par chambre d'hôtel,
+3 par emplacement de camping, 5 par résidence secondaire, plus les lits des hébergements
+collectifs (convention INSEE).\par}
+
+\begin{itemize}
+  \item 142\,773 lits touristiques pour 48\,881 habitants, dont 87\,\% en résidences
+    secondaires. Les communes les plus peuplées sont les moins touristiques (corrélation de Spearman
+    $\rho = -0{,}74$, $p = 0{,}037$).
+  \item La faune de haute montagne recule quand la densité monte ($\rho = -0{,}83$) et suit les
+    communes de stations ($\rho = +0{,}81$) ; les plantes envahissantes suivent les habitants
+    ($\rho = +0{,}74$). Les plantes de haute montagne suivent les lits ($\rho = +0{,}79$).
+  \item Le nombre d'espèces suit d'abord le nombre de naturalistes ($\rho = +0{,}83$) ; les deux
+    sources s'accordent sur 62,5\,\% des mammifères (238 couples commune--espèce sur 381).
+\end{itemize}
+Limites : 8 communes, des données d'observation et non un inventaire, un lit n'est pas un
+touriste, et un lien n'est pas une cause (stations et haute montagne vont ensemble).
+
+\begin{center}
+\includegraphics[width=0.78\linewidth]{fig_nuage.png}\\[1pt]
+{\footnotesize Onglet « Pression humaine et biodiversité » du tableau de bord : chaque point est
+une commune ; $\rho$ est recalculé pour les axes et les communes choisis.\par}
+\end{center}
+
+\section{Monitoring}
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+Contrôle (\texttt{monitoring.py}) & Seuil d'alerte & Effet \\
+\midrule
+Fraîcheur : âge de la dernière collecte & plus de 8 jours & run rouge \\
+Complétude : 40 fichiers, lignes par source et par commune, 8 communes, aucun KPI vide & une case à 0 & run rouge \\
+Page entière : taxons lus / compteur affiché par l'atlas & moins de 98\,\% & run rouge \\
+Observations cumulées de l'atlas (elles ne peuvent que croître) & baisse de plus de 10\,\% & run rouge \\
+Dérive de \texttt{nb\_observations} et \texttt{annee\_derniere\_obs} (Wasserstein, Evidently) & 0,1 & signalée \\
+Variation d'un indicateur depuis la collecte précédente ; valeurs manquantes par colonne & 20\,\% & signalée \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{-2pt}
+\begin{center}
+\includegraphics[width=0.78\linewidth]{fig_qualite.png}\\[1pt]
+{\footnotesize Onglet « Qualité des données » : pages lues en entier, valeurs manquantes et
+résultat des contrôles. La fraîcheur est ici en défaut : la copie figée a 49 jours.\par}
+\end{center}
+
+La panne la plus probable d'un scraper est une page qui répond mais ne liste rien : les
+contrôles de complétude et de page entière la détectent. Le résumé \texttt{reports/monitoring.json}
+est commité ; il alimente l'onglet « Qualité des données » et la route \texttt{/qualite} de
+l'API. Un run rouge déclenche un courriel de GitHub au propriétaire du dépôt (moi, le projet
+étant individuel), le badge du README passe au rouge et le bandeau de l'application aussi dès
+que la collecte a plus de 8 jours. La dérive est signalée sans bloquer : de nouvelles
+observations peuvent changer la distribution sans être une erreur.
+
+\section{Difficultés rencontrées}
+
+\begin{itemize}
+  \item \textbf{Codes de taxons négatifs.} Le schéma pandera du premier essai a refusé 11 lignes :
+    l'atlas donne un code négatif aux taxons locaux absents du référentiel national. Le schéma
+    accepte désormais un code non nul.
+  \item \textbf{Compteurs qui ne collent pas.} L'atlas annonce 5 à 13 taxons de plus qu'il n'en
+    liste. Une égalité stricte aurait bloqué chaque collecte : le contrôle « page entière »
+    tolère 2\,\%, assez pour repérer une page tronquée.
+  \item \textbf{Pages lourdes et sites à ménager.} Délai de 180~s, pause de 2,5~s, User-Agent
+    explicite, robots.txt lu ; les pages sont compressées (gzip) avant d'être gardées.
+  \item \textbf{Tester sans les sites.} Les sources ne sont pas joignables depuis tous les réseaux :
+    la collecte est testée avec de fausses réponses, et la copie figée permet de tout rejouer.
+  \item \textbf{Evidently sur de petites tables.} Avec peu de valeurs distinctes, il prenait les
+    colonnes numériques pour des catégories et refusait la distance de Wasserstein : les colonnes
+    sont maintenant déclarées numériques.
+  \item \textbf{Année de recensement.} L'année 2023 était écrite en dur ; le code prend
+    maintenant le recensement le plus récent publié par l'INSEE.
+\end{itemize}
+
+\section{Contribution}
+
+Projet réalisé seul (groupe 11) : collecte et copie figée, pipeline et schémas, indicateurs et
+tests, workflows GitHub, monitoring, application Streamlit, API FastAPI, rapport et soutenance.
+
+\end{document}

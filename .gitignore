@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Pages brutes d'une nouvelle collecte (la copie figée de data/frozen/ EST versionnée)
+data/raw/
+
+# Tables produites par le pipeline : seules les tables finales lues par l'application sont versionnées
+data/processed/*
+!data/processed/communes.parquet
+!data/processed/especes.parquet
+!data/processed/especes_reference.parquet
+!data/processed/historique_kpis.parquet
+!data/processed/collecte.json
+
+# La page Evidently complète est lourde et change à chaque collecte : seul le résumé JSON est versionné
+reports/monitoring.html
+
+# LaTeX
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
+rapport/*.nav
+rapport/*.snm
+rapport/*.vrb
+
+# Éditeurs et systèmes
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,83 @@
+{
+  "date_collecte": "2026-11-11",
+  "source": "frozen",
+  "execute_le": "2026-12-30T17:03:16+00:00",
+  "fichiers_demandes": 40,
+  "fichiers_recus": 40,
+  "taille_mo": 45.6,
+  "lignes": {
+    "especes_brutes": 22160,
+    "doublons_retires": 63,
+    "especes": 22097,
+    "mesures_insee": 1040,
+    "communes": 8
+  },
+  "lignes_par_source": {
+    "74056": {
+      "atlas": 4502,
+      "onm": 55,
+      "DS_POPULATIONS_REFERENCE": 3,
+      "DS_RP_SERIE_HISTORIQUE": 73,
+      "DS_TOUR_CAP": 54
+    },
+    "74143": {
+      "atlas": 2792,
+      "onm": 32,
+      "DS_POPULATIONS_REFERENCE": 3,
+      "DS_RP_SERIE_HISTORIQUE": 73,
+      "DS_TOUR_CAP": 54
+    },
+    "74266": {
+      "atlas": 1517,
+      "onm": 47,
+      "DS_POPULATIONS_REFERENCE": 3,
+      "DS_RP_SERIE_HISTORIQUE": 73,
+      "DS_TOUR_CAP": 54
+    },
+    "74290": {
+      "atlas": 2310,
+      "onm": 45,
+      "DS_POPULATIONS_REFERENCE": 3,
+      "DS_RP_SERIE_HISTORIQUE": 73,
+      "DS_TOUR_CAP": 54
+    },
+    "74208": {
+      "atlas": 3459,
+      "onm": 64,
+      "DS_POPULATIONS_REFERENCE": 3,
+      "DS_RP_SERIE_HISTORIQUE": 73,
+      "DS_TOUR_CAP": 54
+    },
+    "74236": {
+      "atlas": 2093,
+      "onm": 52,
+      "DS_POPULATIONS_REFERENCE": 3,
+      "DS_RP_SERIE_HISTORIQUE": 73,
+      "DS_TOUR_CAP": 54
+    },
+    "74085": {
+      "atlas": 2820,
+      "onm": 23,
+      "DS_POPULATIONS_REFERENCE": 3,
+      "DS_RP_SERIE_HISTORIQUE": 73,
+      "DS_TOUR_CAP": 54
+    },
+    "74256": {
+      "atlas": 2306,
+      "onm": 43,
+      "DS_POPULATIONS_REFERENCE": 3,
+      "DS_RP_SERIE_HISTORIQUE": 73,
+      "DS_TOUR_CAP": 54
+    }
+  },
+  "part_taxons_extraits": {
+    "74056": 0.9989,
+    "74143": 0.9964,
+    "74266": 0.9974,
+    "74290": 0.9974,
+    "74208": 0.9965,
+    "74236": 0.9976,
+    "74085": 0.9972,
+    "74256": 0.9944
+  }
+}

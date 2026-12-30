@@ -1,0 +1,32 @@
+# Réglages du projet. Rien de secret ici : ce fichier est versionné.
+# Le dossier des données peut être remplacé par la variable d'environnement DATA_DIR.
+
+[paths]
+data_dir = "data"
+collecte_figee = "2026-11-11"  # date de la copie figée, dans data/frozen/
+
+# Les 8 communes, repérées par leur code INSEE (clé de jointure entre les sources)
+[communes]
+"74056" = "Chamonix-Mont-Blanc"
+"74143" = "Les Houches"
+"74266" = "Servoz"
+"74290" = "Vallorcine"
+"74208" = "Passy"
+"74236" = "Saint-Gervais-les-Bains"
+"74085" = "Les Contamines-Montjoie"
+"74256" = "Sallanches"
+
+[sources]
+atlas = "https://atlas.biodiversite-auvergne-rhone-alpes.fr/commune/{code}"
+onm = "https://observatoire-mammiferes.fr/commune/{code}"
+insee = "https://api.insee.fr/melodi/data/{jeu}?GEO=COM-{code}"
+jeux_insee = ["DS_POPULATIONS_REFERENCE", "DS_RP_SERIE_HISTORIQUE", "DS_TOUR_CAP"]
+
+[collecte]
+user_agent = "ProjetEtudiant-M2SID-AMU/1.0 (projet universitaire, usage pedagogique)"
+pause_secondes = 2.5  # attente entre deux requêtes, par politesse envers les sites
+timeout_secondes = 180  # la page de Chamonix pèse près de 9 Mo
+
+[monitoring]
+age_max_jours = 8  # collecte hebdomadaire : au-delà, les données sont périmées
+baisse_max_observations = 0.10  # un compteur cumulé qui baisse de plus de 10 % signale une page tronquée

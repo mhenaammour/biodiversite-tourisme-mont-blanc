@@ -1,0 +1,57 @@
+{
+  "observations" : [ {
+    "dimensions" : {
+      "GEO" : "2025-COM-74143",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "POPREF_MEASURE" : "PTOT"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 3603.0
+      }
+    }
+  }, {
+    "dimensions" : {
+      "GEO" : "2025-COM-74143",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "POPREF_MEASURE" : "PMUN"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 3515.0
+      }
+    }
+  }, {
+    "dimensions" : {
+      "GEO" : "2025-COM-74143",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2023",
+      "POPREF_MEASURE" : "PCAP"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 88.0
+      }
+    }
+  } ],
+  "identifier" : "DS_POPULATIONS_REFERENCE",
+  "paging" : {
+    "first" : "https://api.insee.fr/melodi/data/DS_POPULATIONS_REFERENCE?GEO=COM-74143&page=1"
+  },
+  "publisher" : {
+    "id" : "INSEE",
+    "label" : [ {
+      "content" : "Institut national de la statistique et des etudes economiques (INSEE)",
+      "lang" : "fr"
+    }, {
+      "content" : "National Institute of Statistics and Economic Studies",
+      "lang" : "en"
+    } ]
+  },
+  "title" : {
+    "en" : "Reference populations ",
+    "fr" : "Populations de référence"
+  }
+}

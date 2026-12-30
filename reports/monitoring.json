@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-30T17:03:18+00:00",
+  "source": "frozen",
+  "lignes": {
+    "especes_brutes": 22160,
+    "doublons_retires": 63,
+    "especes": 22097,
+    "mesures_insee": 1040,
+    "communes": 8
+  },
+  "fraicheur": {
+    "date_collecte": "2026-11-11",
+    "age_jours": 49,
+    "seuil_jours": 8.0,
+    "ok": false
+  },
+  "completude": {
+    "fichiers_recus": 40,
+    "fichiers_demandes": 40,
+    "sources_vides": [],
+    "pages_tronquees": [],
+    "communes": 8,
+    "indicateurs_manquants": 0,
+    "ok": true
+  },
+  "compteurs_cumules": {
+    "comparaison": "une seule collecte",
+    "baisses": {},
+    "ok": true
+  },
+  "valeurs_manquantes": {
+    "source": 0.0,
+    "code_insee": 0.0,
+    "commune": 0.0,
+    "cd_ref": 0.0,
+    "groupe": 0.0,
+    "nom_commun": 0.3534,
+    "nom_scientifique": 0.0108,
+    "nom_scientifique_complet": 0.0,
+    "espece": 0.0423,
+    "nom_affiche": 0.0062,
+    "nb_observations": 0.0,
+    "annee_derniere_obs": 0.0
+  },
+  "variation_kpis": {
+    "comparaison": "une seule collecte",
+    "variations": {}
+  },
+  "collectes_dans_historique": [
+    "2026-11-11"
+  ],
+  "derive": {
+    "nb_observations": {
+      "score": 0.0,
+      "seuil": 0.1,
+      "derive": false
+    },
+    "annee_derniere_obs": {
+      "score": 0.0,
+      "seuil": 0.1,
+      "derive": false
+    }
+  }
+}
